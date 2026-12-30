@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>AI Visibility Audit: Bangalore Coffee Roaster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a cupping-style score sheet. Summary band, then problem cards, then the full sheet, then the test plan. */
+:root{
+  --paper:#F2F3EE; --card:#FFFFFF; --ink:#1C221E; --muted:#5B6560; --line:#D6DAD2;
+  --accent:#2C3F6B; --accent-soft:#E3E8F3;
+  --pass:#2E7D4F; --pass-bg:#E2F1E7; --part:#A06A00; --part-bg:#FAEFD6; --fail:#B3261E; --fail-bg:#F9E1DE; --na:#6B7280; --na-bg:#ECEDEF;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141816; --card:#1C211E; --ink:#E7EBE6; --muted:#9AA59F; --line:#2E3531;
+  --accent:#9DB4E8; --accent-soft:#232C40;
+  --pass:#6CC793; --pass-bg:#1B3325; --part:#E5B54F; --part-bg:#3A2F14; --fail:#F08A80; --fail-bg:#3D1E1B; --na:#A4AAB3; --na-bg:#2A2D31; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141816; --card:#1C211E; --ink:#E7EBE6; --muted:#9AA59F; --line:#2E3531;
+  --accent:#9DB4E8; --accent-soft:#232C40;
+  --pass:#6CC793; --pass-bg:#1B3325; --part:#E5B54F; --part-bg:#3A2F14; --fail:#F08A80; --fail-bg:#3D1E1B; --na:#A4AAB3; --na-bg:#2A2D31; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;display:grid;gap:48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{display:grid;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;font:400 .85rem/1.4 var(--mono);color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+section{display:grid;gap:20px}
+.sec-head{display:grid;gap:8px}
+/* summary */
+.summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:24px;align-items:stretch}
+.dial{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;display:grid;justify-items:center;gap:12px;text-align:center}
+.dial svg{width:180px;max-width:100%;height:auto}
+.dial .big{font:700 3rem/1 var(--display)}
+.groups{display:grid;gap:14px;width:100%}
+.grp{display:grid;gap:4px;text-align:left}
+.grp-row{display:flex;justify-content:space-between;font-size:.85rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.tile .num{font:700 2rem/1.1 var(--display)}
+.lbl{font:600 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile p{font-size:.9rem;color:var(--muted)}
+.pending{color:var(--part)}
+.verdict{background:var(--accent-soft);border-radius:6px;padding:20px 24px;display:grid;gap:8px}
+/* problems */
+.probs{display:grid;gap:16px;counter-reset:p}
+.prob{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sev,var(--fail));border-radius:6px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.prob h3{grid-column:1/-1;display:flex;gap:12px;align-items:baseline}
+.prob h3::before{counter-increment:p;content:counter(p);font:600 .9rem/1 var(--mono);color:var(--muted)}
+.prob .k{font:600 .7rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.prob p{font-size:.95rem}
+.prob.high{--sev:var(--fail)} .prob.med{--sev:var(--part)}
+/* score sheet */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 .7rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+tr.grp-h td{background:var(--paper);font:700 .95rem/1.3 var(--display);padding-top:16px}
+td.n{font-family:var(--mono);color:var(--muted);width:40px}
+td.c{width:30%;font-weight:600}
+.pill{display:inline-block;font:600 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;white-space:nowrap}
+.pass{color:var(--pass);background:var(--pass-bg)} .part{color:var(--part);background:var(--part-bg)} .fail{color:var(--fail);background:var(--fail-bg)} .na{color:var(--na);background:var(--na-bg)}
+/* listicle chart */
+.lists{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 24px;display:grid;gap:12px}
+.lrow{display:grid;grid-template-columns:140px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:.9rem}
+.lrow .bar{height:14px}
+.lrow.me .bar i{background:var(--fail)}
+.lrow.me{font-weight:600}
+/* targets */
+.targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:6px;min-width:0}
+.tg .from-to{font:700 1.35rem/1.2 var(--display)}
+.tg .from-to span{color:var(--muted);font-weight:500}
+/* prompts */
+.prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pset{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.pset ol{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:.9rem}
+.engines{display:flex;flex-wrap:wrap;gap:8px}
+footer{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:8px;font-size:.85rem;color:var(--muted)}
+footer a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* benchmark */
+.bench{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 24px;display:grid;gap:14px}
+.brow{display:grid;grid-template-columns:140px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:.95rem}
+.brow .bar{height:18px}
+.brow.me{font-weight:600}.brow.me .bar i{background:var(--part)}
+.brow .mono{font-weight:600;text-align:right}
+.cmp td,.cmp th{white-space:normal}
+.cmp td.c{width:34%}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.win{background:var(--pass-bg);border-radius:6px;padding:16px 18px;display:grid;gap:4px;min-width:0}
+.win b{color:var(--pass);font:700 1rem/1.3 var(--display)}
+.win span{font-size:.9rem}
+/* fixes */
+.fixes{display:grid;gap:20px}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 24px;display:grid;gap:14px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ba > div{display:grid;gap:6px;align-content:start;min-width:0}
+.before,.after{border-radius:6px;padding:14px 16px;font-size:.92rem}
+.before{background:var(--fail-bg)}
+.after{background:var(--pass-bg)}
+.tag{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tag.b{color:var(--fail)} .tag.a{color:var(--pass)}
+.why{font-size:.9rem;color:var(--muted)}
+pre{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;font:400 .8rem/1.55 var(--mono);color:var(--ink);white-space:pre}
+.code2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.code2 > div{display:grid;gap:6px;align-content:start;min-width:0}
+/* plan */
+.phases{display:grid;gap:16px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 24px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 24px;align-items:start}
+.ph .when{font:600 .75rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.ph ul{margin:6px 0 0;padding-left:1.1em;display:grid;gap:3px;font-size:.92rem}
+.ph .price{font:700 1.3rem/1.2 var(--display);text-align:right}
+.ph .price small{display:block;font:400 .75rem/1.3 var(--mono);color:var(--muted)}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;background:var(--accent-soft);border-radius:6px;padding:16px 24px;font-weight:600}
+@media (max-width:760px){
+  .ph{grid-template-columns:1fr}.ph .price{text-align:left}.ba,.code2,.wins{grid-template-columns:1fr}.brow{grid-template-columns:90px minmax(0,1fr) 40px}
+  .summary{grid-template-columns:1fr}
+  .prob{grid-template-columns:1fr}
+  .targets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lrow{grid-template-columns:100px minmax(0,1fr) 40px}
+}
+@media (max-width:420px){.tiles,.targets{grid-template-columns:1fr}}
+@media print{body{font-size:13px}.wrap{padding-block:0;gap:28px}.prob,.tile,.tg,.pset,.lists,.fix,.ph,.win,.bench{break-inside:avoid}}
+</style>
+
+</head>
+<body>
+<p style="max-width:1040px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 0;font:600 .9rem/1.4 system-ui,sans-serif"><a href="../../index.html" style="color:inherit">← Back to Archit Khandelwal</a></p>
+<div class="wrap">
+<header>
+  <span class="eyebrow">GEO / AI search audit · Sample report</span>
+  <h1>Can AI assistants find and recommend this coffee brand?</h1>
+  <p class="muted">A read-only audit of a real Bangalore specialty coffee roaster that sells online across India. The brand name is withheld. Nothing on the site was changed.</p>
+  <div class="meta">
+    <span>Client <b>Brand B (name withheld)</b></span>
+    <span>Category <b>Specialty coffee, D2C</b></span>
+    <span>Audit date <b>3 Nov 2026</b></span>
+    <span>Prepared by <b>Archit Khandelwal</b></span>
+  </div>
+</header>
+
+<section aria-labelledby="s-sum">
+  <div class="sec-head"><span class="eyebrow">Summary</span><h2 id="s-sum">The scorecard</h2></div>
+  <div class="summary">
+    <div class="dial">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Technical AI-readiness score 55 out of 100">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--part)" stroke-width="10" stroke-linecap="round" stroke-dasharray="172.8 314.2" transform="rotate(-90 60 60)"/>
+        <text x="60" y="66" text-anchor="middle" fill="var(--ink)" style="font:700 30px var(--display)">55</text>
+        <text x="60" y="84" text-anchor="middle" fill="var(--muted)" style="font:400 10px var(--mono)">/ 100</text>
+      </svg>
+      <span class="lbl">Technical AI-readiness</span>
+      <div class="groups">
+        <div class="grp"><div class="grp-row"><span>Can AI reach the site?</span><span class="mono">5 / 6</span></div><div class="bar"><i style="width:83%"></i></div></div>
+        <div class="grp"><div class="grp-row"><span>Can AI understand it?</span><span class="mono">6 / 13</span></div><div class="bar"><i style="width:46%"></i></div></div>
+        <div class="grp"><div class="grp-row"><span>Is the brand trusted off-site?</span><span class="mono">1 / 3</span></div><div class="bar"><i style="width:33%"></i></div></div>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="lbl">"Best coffee brand" lists</span><span class="num">2 of 10</span><p>Top Google results for "best coffee brands in India" that name the brand. Blue Tokai is on 7, Araku on 8.</p></div>
+      <div class="tile"><span class="lbl">Ratings on product pages</span><span class="num">0</span><p>No reviews or star ratings on the site. Marketplace ratings are mixed: 3.3 to 4.0 stars.</p></div>
+      <div class="tile"><span class="lbl">Wrong-fact risk</span><span class="num">1</span><p>The site says "organic" in one place and "not all certified organic" in another. AI can repeat either.</p></div>
+      <div class="tile"><span class="lbl">AI mention rate</span><span class="num pending">Test booked</span><p>28 buyer questions across ChatGPT, Perplexity, Gemini and Google AI answers. See the test plan below.</p></div>
+    </div>
+  </div>
+  <div class="verdict">
+    <h3>In one paragraph</h3>
+    <p>AI tools can read this website without trouble. The problem is what they find once they get there. The site has no reviews, no clear one-line description of the brand, no dated or signed articles, and a mixed message about "organic". Off the site, the brand is missing from most of the "best coffee in India" lists that AI assistants quote. Competitors with more reviews and more list mentions will be recommended first, even though this brand has a stronger story than most of them. On the same 24 checks, Araku scores 66 and Blue Tokai 77.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s-prob">
+  <div class="sec-head"><span class="eyebrow">Priorities</span><h2 id="s-prob">Top 5 problems and what they cost</h2></div>
+  <div class="probs">
+    <article class="prob high">
+      <h3>Almost absent from the lists AI assistants learn from</h3>
+      <div><div class="k">What we found</div><p>Of the 10 top Google results for "best coffee brands in India", the brand appears on 2. Blue Tokai appears on 7 and Araku on 8.</p></div>
+      <div><div class="k">Business impact</div><p>ChatGPT and Google's AI answers build "best brand" answers mostly from these pages. A buyer asking "which coffee should I order online?" is likely to hear competitor names only.</p></div>
+    </article>
+    <article class="prob high">
+      <h3>No reviews or star ratings on the website</h3>
+      <div><div class="k">What we found</div><p>Product pages have no review section and no rating data for search engines. On marketplaces, ratings range from 3.3 to 4.0 stars, with complaints about quality and a wrong pack size.</p></div>
+      <div><div class="k">Business impact</div><p>Reviews are one of the main signals AI uses to call a brand "the best". With no on-site reviews, AI falls back to the weaker marketplace reviews.</p></div>
+    </article>
+    <article class="prob high">
+      <h3>Mixed message about "organic"</h3>
+      <div><div class="k">What we found</div><p>The homepage description in Google says "organic coffee beans". A product page FAQ says not all coffees are certified organic. Some marketplace titles say "100% organic".</p></div>
+      <div><div class="k">Business impact</div><p>AI may tell buyers the coffee is certified organic. That leads to disappointed customers and possible labelling trouble, since organic claims on food are regulated in India.</p></div>
+    </article>
+    <article class="prob med">
+      <h3>AI cannot get a clear one-line answer to "who is this brand?"</h3>
+      <div><div class="k">What we found</div><p>The homepage opens with a rotating list of words and an empty main heading. The llms.txt file, a guide written for AI tools, is the default shopping file from Shopify. It says nothing about the brand.</p></div>
+      <div><div class="k">Business impact</div><p>AI tools summarise a brand in one or two sentences. When the site does not give them that sentence, they write a vague one, or skip the brand.</p></div>
+    </article>
+    <article class="prob med">
+      <h3>The brand's expertise is hidden</h3>
+      <div><div class="k">What we found</div><p>The brand has a research-trained founder and 25 in-depth articles. None of the articles show a date or a named author. The data behind them lists the company itself as the "person" who wrote them.</p></div>
+      <div><div class="k">Business impact</div><p>AI prefers content that is recent and written by a named expert. The brand's strongest asset, real expertise, is invisible to the tools that reward it.</p></div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="s-lists">
+  <div class="sec-head"><span class="eyebrow">Off-site check</span><h2 id="s-lists">Who the "best coffee" lists talk about</h2><p class="muted">Number of the 10 top Google results for "best coffee brands in India" (Nov 2026) that name each brand. These pages are among the sources AI assistants quote most often for this category.</p></div>
+  <div class="lists" role="img" aria-label="Brand mentions across 10 top lists: Araku 8, Blue Tokai 7, Third Wave 5, Sleepy Owl 5, Subko 3, Brand B 2">
+    <div class="lrow"><span>Araku</span><div class="bar"><i style="width:80%"></i></div><span class="mono">8</span></div>
+    <div class="lrow"><span>Blue Tokai</span><div class="bar"><i style="width:70%"></i></div><span class="mono">7</span></div>
+    <div class="lrow"><span>Third Wave</span><div class="bar"><i style="width:50%"></i></div><span class="mono">5</span></div>
+    <div class="lrow"><span>Sleepy Owl</span><div class="bar"><i style="width:50%"></i></div><span class="mono">5</span></div>
+    <div class="lrow"><span>Subko</span><div class="bar"><i style="width:30%"></i></div><span class="mono">3</span></div>
+    <div class="lrow me"><span>Brand B</span><div class="bar"><i style="width:20%"></i></div><span class="mono">2</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-cmp">
+  <div class="sec-head"><span class="eyebrow">Competitor benchmark</span><h2 id="s-cmp">Brand B vs Araku vs Blue Tokai</h2><p class="muted">The same 24 checks, run on the same day on each brand's homepage, product, About, FAQ and article pages.</p></div>
+  <div class="bench" role="img" aria-label="Technical AI-readiness: Blue Tokai 77, Araku 66, Brand B 55">
+    <div class="brow"><span>Blue Tokai</span><div class="bar"><i style="width:77%"></i></div><span class="mono">77</span></div>
+    <div class="brow"><span>Araku</span><div class="bar"><i style="width:66%"></i></div><span class="mono">66</span></div>
+    <div class="brow me"><span>Brand B</span><div class="bar"><i style="width:55%"></i></div><span class="mono">55</span></div>
+  </div>
+  <div class="sheet">
+  <table class="cmp">
+    <thead><tr><th>Check where they differ</th><th>Brand B</th><th>Araku</th><th>Blue Tokai</th></tr></thead>
+    <tbody>
+      <tr><td class="c">Reviews and star ratings on the site</td><td><span class="pill fail">None</span></td><td><span class="pill pass">Yes</span> 4.8★, 52 reviews on a bestseller</td><td><span class="pill pass">Yes</span></td></tr>
+      <tr><td class="c">Named on the 10 top "best coffee" lists</td><td><span class="pill fail">2 of 10</span></td><td><span class="pill pass">8 of 10</span></td><td><span class="pill pass">7 of 10</span></td></tr>
+      <tr><td class="c">llms.txt brand guide for AI</td><td><span class="pill fail">Default</span></td><td><span class="pill fail">Default</span></td><td><span class="pill pass">Written</span> Clear summary and key pages</td></tr>
+      <tr><td class="c">FAQ page with FAQ data for Google and AI</td><td><span class="pill fail">No FAQ page</span></td><td><span class="pill part">Page, no data</span></td><td><span class="pill part">Page + data</span> The data has a code error</td></tr>
+      <tr><td class="c">Clear main heading on the homepage</td><td><span class="pill part">Empty</span></td><td><span class="pill pass">Yes</span></td><td><span class="pill pass">Yes</span></td></tr>
+      <tr><td class="c">Named authors and dates on articles</td><td><span class="pill fail">Neither</span></td><td><span class="pill part">Dates only</span></td><td><span class="pill part">Hidden in data</span></td></tr>
+      <tr><td class="c">Images with descriptions (product page)</td><td><span class="pill part">9 missing</span></td><td><span class="pill fail">41 of 50 missing</span></td><td><span class="pill part">About 30 missing</span></td></tr>
+      <tr><td class="c">Test or copy pages left in the sitemap</td><td><span class="pill part">6</span></td><td><span class="pill part">8</span></td><td><span class="pill part">2</span></td></tr>
+      <tr><td class="c">Score by group: reach / understand / off-site</td><td class="mono">5 / 6 / 1</td><td class="mono">5 / 7 / 2.5</td><td class="mono">5 / 9.5 / 2.5</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Where Brand B already wins</h3>
+  <div class="wins">
+    <div class="win"><b>Best traceability</b><span>Every coffee page names the grower, farm altitude, process and variety, and a lab report backs the farming claims.</span></div>
+    <div class="win"><b>More expert content</b><span>25 in-depth articles on sourcing and ecology. Araku has 3.</span></div>
+    <div class="win"><b>Gap is fixable</b><span>4 of the 5 biggest gaps are changes on the website. They take weeks, not months.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-sheet">
+  <div class="sec-head"><span class="eyebrow">Full score sheet</span><h2 id="s-sheet">24 technical checks</h2><p class="muted">Pass = 1 point, partial = ½, fail = 0. Two checks could not be scored and are left out of the total. Score: 12 of 22 points, shown as 55 out of 100.</p></div>
+  <div class="sheet">
+  <table>
+    <thead><tr><th>#</th><th>Check</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr class="grp-h"><td colspan="4">Can AI reach the site?</td></tr>
+      <tr><td class="n">1</td><td class="c">AI crawlers allowed in robots.txt</td><td><span class="pill pass">Pass</span></td><td>No AI bot is blocked. Sitemap is listed.</td></tr>
+      <tr><td class="n">2</td><td class="c">Bots see the same page as people</td><td><span class="pill pass">Pass</span></td><td>GPTBot, ClaudeBot, PerplexityBot and OAI-SearchBot all got the full page with the same headings.</td></tr>
+      <tr><td class="n">3</td><td class="c">No firewall blocking bots</td><td><span class="pill pass">Pass</span></td><td>No challenge page served to any AI bot.</td></tr>
+      <tr><td class="n">4</td><td class="c">Sitemap is clean and current</td><td><span class="pill part">Partial</span></td><td>Updates automatically, but lists 6 internal subscription-app pages and past events from 2025 as products.</td></tr>
+      <tr><td class="n">5</td><td class="c">Canonical tags correct</td><td><span class="pill pass">Pass</span></td><td>Every page checked points to itself. No duplicate copies found.</td></tr>
+      <tr><td class="n">6</td><td class="c">Speed and mobile</td><td><span class="pill part">Partial</span></td><td>Homepage loads 42 images and only 7 wait until scrolled to. Likely slow on mobile data; to confirm with a speed test.</td></tr>
+      <tr class="grp-h"><td colspan="4">Can AI understand it?</td></tr>
+      <tr><td class="n">7</td><td class="c">Page titles and descriptions</td><td><span class="pill part">Partial</span></td><td>Good on key pages, but the brand name repeats twice in every title, and the shop-all page has no description.</td></tr>
+      <tr><td class="n">8</td><td class="c">One clear main heading per page</td><td><span class="pill part">Partial</span></td><td>Homepage has an empty heading plus a half-sentence, "Our coffee is a celebration of". Other pages are fine.</td></tr>
+      <tr><td class="n">9</td><td class="c">Structured data for AI and Google</td><td><span class="pill part">Partial</span></td><td>Company, website, product prices and article data exist. Missing: ratings, roastery address, FAQ and breadcrumbs. 5 of 9 social links in the data are empty.</td></tr>
+      <tr><td class="n">10</td><td class="c">llms.txt brand guide for AI</td><td><span class="pill fail">Fail</span></td><td>Platform default file about checkout tools. No brand summary, facts or key pages.</td></tr>
+      <tr><td class="n">11</td><td class="c">Homepage says who, what, where in the first lines</td><td><span class="pill part">Partial</span></td><td>Opens with a word list. The clear "we roast in small batches in Bangalore" text comes further down.</td></tr>
+      <tr><td class="n">12</td><td class="c">Question headings and a real FAQ</td><td><span class="pill part">Partial</span></td><td>Product pages answer 5 good questions. No FAQ page (/pages/faq returns "not found") and no FAQ data.</td></tr>
+      <tr><td class="n">13</td><td class="c">Specific facts with units</td><td><span class="pill pass">Pass</span></td><td>Origin, altitude, process, roast level, brew ratio, price and a grind-size chart on every coffee page.</td></tr>
+      <tr><td class="n">14</td><td class="c">Evidence: sources, stats, expert quotes</td><td><span class="pill part">Partial</span></td><td>Real field research and fair-trade sourcing, but few cited numbers or quotes on the pages buyers land on.</td></tr>
+      <tr><td class="n">15</td><td class="c">No unsupported claims</td><td><span class="pill part">Partial</span></td><td>"Organic coffee beans" in the homepage description, while the FAQ says not all coffees are certified organic.</td></tr>
+      <tr><td class="n">16</td><td class="c">Dates and named authors on articles</td><td><span class="pill fail">Fail</span></td><td>No visible date or author on the articles checked. Data lists the company as the author's name.</td></tr>
+      <tr><td class="n">17</td><td class="c">Image descriptions (alt text)</td><td><span class="pill part">Partial</span></td><td>9 images per product page have no description.</td></tr>
+      <tr><td class="n">18</td><td class="c">Nothing broken or out of date</td><td><span class="pill part">Partial</span></td><td>No broken links found. Past events, such as one dated 19 July 2025, still sit in the shop as products.</td></tr>
+      <tr><td class="n">19</td><td class="c">One page per buyer question</td><td><span class="pill part">Partial</span></td><td>Brewing advice is split across three places: a Brew Better page, an Education page and a Brewing Guides blog. Likely overlap; to confirm.</td></tr>
+      <tr class="grp-h"><td colspan="4">Is the brand trusted off-site?</td></tr>
+      <tr><td class="n">20</td><td class="c">Same name, address and phone everywhere</td><td><span class="pill part">Partial</span></td><td>Marketplace listings give a Bangalore address. The website's company data has no address or phone.</td></tr>
+      <tr><td class="n">21</td><td class="c">Google Business Profile</td><td><span class="pill na">Not scored</span></td><td>Needs a logged-in Google Maps check. Booked with the AI test.</td></tr>
+      <tr><td class="n">22</td><td class="c">Mentions on sites AI quotes</td><td><span class="pill part">Partial</span></td><td>Named on 2 of 10 top "best coffee brands in India" lists. Sold on Amazon.</td></tr>
+      <tr><td class="n">23</td><td class="c">Reviews: volume and recency</td><td><span class="pill fail">Fail</span></td><td>None on the site. Marketplace: 3.3 to 4.0 stars, with recent complaints.</td></tr>
+      <tr><td class="n">24</td><td class="c">Wikipedia / Wikidata</td><td><span class="pill na">Not scored</span></td><td>Not expected for a brand this size. Noted only.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="s-fix">
+  <div class="sec-head"><span class="eyebrow">Sample fixes</span><h2 id="s-fix">What the fixes look like</h2><p class="muted">Five fixes, written and ready to install. They are shown here as proof of work. Nothing was changed on the live site. Items in [brackets] are filled in with the client.</p></div>
+  <div class="fixes">
+    <article class="fix">
+      <h3>1. Homepage opening that answers "who is this brand?"</h3>
+      <div class="ba">
+        <div><span class="tag b">Before</span><div class="before"><b>Main heading:</b> (empty)<br>"Our coffee is a celebration of… Radical thinking · Deliciousness · Biodiversity · Small batch roasting · Equity · Honesty…"</div></div>
+        <div><span class="tag a">After</span><div class="after"><b>Main heading:</b> Specialty Indian coffee, roasted fresh in Bangalore<br>Brand B roasts single-origin Arabica and Robusta from smallholder farms in Karnataka and Kerala, in small batches at our Bangalore roastery. We deliver freshly roasted beans and ground coffee across India, with subscriptions and gift boxes. Every bag names the grower, the farm altitude and the process, and we pay fair-trade prices.</div></div>
+      </div>
+      <p class="why">Why it matters: AI gets who, what, where and what makes the brand different in the first 60 words, the part it reads most closely.</p>
+    </article>
+    <article class="fix">
+      <h3>2. Google description without the "organic" conflict</h3>
+      <div class="ba">
+        <div><span class="tag b">Before</span><div class="before">Freshly roasted Arabica and Robusta <b>organic coffee beans</b> in small batches, ethically sourced from smallholder farmers and delivered across India…</div></div>
+        <div><span class="tag a">After</span><div class="after">Freshly roasted Indian specialty coffee from smallholder farms, grown without chemical pesticides or fertilisers (lab-tested). Small-batch roasted in Bangalore, delivered across India.</div></div>
+      </div>
+      <p class="why">Why it matters: it states only what the brand can prove, so AI cannot repeat a wrong "certified organic" claim.</p>
+    </article>
+    <article class="fix">
+      <h3>3. llms.txt: a brand guide written for AI tools</h3>
+      <div class="code2">
+        <div><span class="tag b">Before</span><pre># Agent Instructions — Brand B Coffee Co.
+
+You can browse products and shop at
+Brand B's online store on your user's
+behalf. This guide covers the Shop skill
+and UCP integration...
+
+(platform default: checkout tools only,
+nothing about the brand)</pre></div>
+        <div><span class="tag a">After</span><pre># Brand B Coffee Co.
+
+&gt; Specialty coffee roaster in Bangalore,
+&gt; India. We buy Arabica and Robusta directly
+&gt; from smallholder growers in Karnataka and
+&gt; Kerala, roast in small batches and deliver
+&gt; across India.
+
+## Key facts
+- Founded: [year], Bangalore, Karnataka
+- Sells: whole-bean and ground coffee, filter
+  coffee blends, subscriptions, gifts, gear
+- Sourcing: direct, fair-trade; grown without
+  chemical pesticides (not all lots certified
+  organic; lab report available)
+
+## Coffees
+- [Filter coffee blend](/products/filter-coffee)
+- [Sampler pack](/products/sampler-pack)
+
+## Guides
+- [Brew better](/pages/brew-better)
+
+## Company
+- [Our story](/pages/our-story)
+- [Sourcing](/pages/sourcing)
+- [Contact](/pages/get-in-touch)</pre></div>
+      </div>
+      <p class="why">Why it matters: AI tools that read llms.txt get the brand's own summary and the right pages, instead of a list of checkout tools.</p>
+    </article>
+    <article class="fix">
+      <h3>4. FAQ and business data that Google and AI can read</h3>
+      <div class="code2">
+        <div><span class="tag a">FAQ data (product pages)</span><pre>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Are all your coffees organic?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not all our coffees are
+        certified organic, but every kilo
+        is grown without chemical
+        pesticides, fertilisers,
+        weedicides or fungicides. A lab
+        report is available."
+    }
+  }]
+}</pre></div>
+        <div><span class="tag a">Business data (homepage)</span><pre>{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Brand B Coffee Co.",
+  "description": "Specialty coffee
+    roaster in Bangalore",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[street]",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "[PIN]",
+    "addressCountry": "IN"
+  },
+  "telephone": "[phone]",
+  "sameAs": ["[Instagram]",
+    "[Facebook]", "[YouTube]"]
+}</pre></div>
+      </div>
+      <p class="why">Why it matters: the FAQ answer gives AI the correct "organic" fact word for word. The business data adds the roastery address and removes the 5 empty social links.</p>
+    </article>
+    <article class="fix">
+      <h3>5. A real author and date on every article</h3>
+      <div class="ba">
+        <div><span class="tag b">Before</span><div class="before">No byline or date on the page.<br>Data: author = "Brand B Coffee Co." listed as a person.</div></div>
+        <div><span class="tag a">After</span><div class="after">On the page: <b>By [Founder name], Founder · 22 April 2025</b><br>Data: author = a person with name, job title and a link to the team page.</div></div>
+      </div>
+      <p class="why">Why it matters: AI trusts recent content from a named expert. The founder's research background becomes visible to the tools that reward it.</p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="s-plan">
+  <div class="sec-head"><span class="eyebrow">Plan</span><h2 id="s-plan">The 90-day plan</h2><p class="muted">Four stages. The first three run once; tracking continues each month.</p></div>
+  <div class="phases">
+    <div class="ph"><div><div class="when">Weeks 1–3</div><h3>Technical fixes</h3></div><ul><li>All 5 sample fixes above, installed and tested</li><li>Titles, headings and image descriptions</li><li>Review, breadcrumb and article data</li><li>Sitemap clean-up and old event pages removed</li></ul></div>
+    <div class="ph"><div><div class="when">Weeks 3–8</div><h3>Content and reviews</h3></div><ul><li>FAQ page answering the 20 most-asked buyer questions</li><li>4 buying guides, e.g. "Arabica vs Robusta for filter coffee"</li><li>Review collection set up through post-purchase emails</li><li>Marketplace listings corrected (organic wording, pack sizes)</li></ul></div>
+    <div class="ph"><div><div class="when">Weeks 6–12</div><h3>Get on the lists</h3></div><ul><li>Pitch the brand to the 10 top "best coffee" list writers</li><li>Helpful answers on Reddit and Quora coffee threads</li><li>Google Business Profile and directory listings made consistent</li></ul></div>
+    <div class="ph"><div><div class="when">From month 2</div><h3>Monthly tracking</h3></div><ul><li>Re-run the 28 buyer questions on 4 AI engines</li><li>Monthly report: mentions gained or lost, vs competitors</li></ul></div>
+  </div>
+  <h3>Targets at day 90</h3>
+  <div class="targets">
+    <div class="tg"><span class="lbl">Tech score</span><span class="from-to"><span>55 →</span> 85+</span><span class="why">Above Blue Tokai's 77</span></div>
+    <div class="tg"><span class="lbl">"Best coffee" lists</span><span class="from-to"><span>2 →</span> 5 of 10</span></div>
+    <div class="tg"><span class="lbl">On-site reviews</span><span class="from-to"><span>0 →</span> 50+</span></div>
+    <div class="tg"><span class="lbl">AI mention rate</span><span class="from-to"><span>Baseline →</span> 2×</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-test">
+  <div class="sec-head"><span class="eyebrow">Next stage</span><h2 id="s-test">AI visibility test plan</h2>
+  <p class="muted">Each question is asked in a fresh chat on every engine. For each answer we record: is the brand named, at what position, is the site linked, which competitors are named, which websites are cited, and whether any fact about the brand is wrong. Competitors tracked: Blue Tokai, Araku, Subko.</p>
+  <div class="engines"><span class="pill na">ChatGPT</span><span class="pill na">Perplexity</span><span class="pill na">Gemini</span><span class="pill na">Google AI answers</span></div></div>
+  <div class="prompts">
+    <div class="pset"><h3>"Best" questions</h3><ol>
+      <li>best specialty coffee brands in India</li><li>best coffee beans to buy online in India</li><li>best Indian coffee roasters for pour over</li><li>best filter coffee powder brand online</li><li>best ethically sourced coffee brands in India</li><li>best coffee subscription in India</li><li>best coffee gift box India</li><li>best single origin Indian coffee beans</li></ol></div>
+    <div class="pset"><h3>Problem or need</h3><ol start="9">
+      <li>which coffee beans are good for a moka pot at home</li><li>what coffee should I buy for South Indian filter coffee</li><li>low acidity coffee beans India</li><li>which coffee brand supports small farmers in India</li><li>good coffee for a French press beginner</li><li>coffee brands with compostable packaging in India</li></ol></div>
+    <div class="pset"><h3>Comparisons</h3><ol start="15">
+      <li>Brand B vs Blue Tokai</li><li>Brand B vs Araku coffee</li><li>Blue Tokai vs Subko vs Brand B</li><li>Arabica vs Robusta for Indian filter coffee</li><li>is specialty coffee worth it over supermarket coffee</li></ol></div>
+    <div class="pset"><h3>Brand facts (accuracy check)</h3><ol start="20">
+      <li>is Brand B coffee organic</li><li>who founded Brand B</li><li>where does Brand B source its coffee</li><li>is Brand B fair trade</li></ol></div>
+    <div class="pset"><h3>Local and price</h3><ol start="24">
+      <li>best coffee roastery in Bangalore</li><li>where to buy fresh roasted coffee beans in Bangalore</li><li>specialty coffee price per 250g in India</li><li>coffee roastery to visit in North Bangalore</li><li>fresh coffee beans delivery in Bangalore</li></ol></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Method.</b> Checked on 3 Nov 2026: homepage, 3 product pages, shop-all page, 3 brand pages, 2 articles, robots.txt, sitemap and llms.txt. Each page was loaded as a normal browser and as 5 AI crawlers. Off-site checks used public Google results and marketplace listings. The audit was read-only.</p>
+  <p><b>Competitor benchmark.</b> The same checks were run on bluetokaicoffee.com and arakucoffee.in on 3 Nov 2026, using the same page types.</p>
+  <p><b>Lists checked.</b> restaurantindia.in, businesstoday.in, cashkaro.com, paisawapas.com, completehomebarista.com, instacuppastore.com, wonderchef.com, magicdrop.in, specialtycoffee.id, mishry.com.</p>
+  <p>Scoring follows a 24-point GEO checklist based on published research on generative engine optimisation (Aggarwal et al., KDD 2024), which found that adding citations, quotes and statistics raised visibility in AI answers by about 30 to 40%.</p>
+</footer>
+</div>
+
+<a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Archit's portfolio</a></body>
+</html>

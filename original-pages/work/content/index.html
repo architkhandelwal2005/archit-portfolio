@@ -1,0 +1,189 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Archit's Content Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a production board. One band per brand: brand sheet, then reels, carousel strip, posts, captions, month plan. */
+:root{
+  --bg:#ECEEF1; --surface:#FFFFFF; --ink:#12141A; --muted:#5A6271; --line:#D3D8E0; --accent:#2F55F5; --chip:#E3E7EE;
+  --display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
+  --body:'Instrument Sans',ui-sans-serif,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1014;--surface:#171A20;--ink:#ECEEF2;--muted:#959DAB;--line:#2A2F39;--accent:#7F95FF;--chip:#222631;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1014;--surface:#171A20;--ink:#ECEEF2;--muted:#959DAB;--line:#2A2F39;--accent:#7F95FF;--chip:#222631;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.lbl{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+a{color:var(--accent)}
+/* header */
+header{padding-block:56px 32px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:.98;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:18px;color:var(--muted);max-width:56ch;margin:18px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--surface);padding:16px 18px}
+.stats b{display:block;font:700 30px var(--display);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+nav.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.jump .wrap{display:flex;gap:8px;padding-block:12px;overflow-x:auto}
+nav.jump a{flex:none;text-decoration:none;color:var(--ink);font:600 14px var(--body);padding:8px 14px;border-radius:99px;background:var(--chip);display:flex;align-items:center;gap:8px}
+nav.jump a i{width:10px;height:10px;border-radius:50%;display:block}
+nav.jump a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* brand band */
+section.brand{padding-block:56px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;margin-bottom:32px}
+.sheet h2{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.02}
+.sheet p{color:var(--muted);margin:10px 0 0;max-width:62ch}
+.kit{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.sw{display:flex;gap:6px}
+.sw i{width:30px;height:30px;border-radius:8px;display:block;border:1px solid var(--line)}
+.tag{display:inline-block;font:600 12px var(--mono);letter-spacing:.06em;padding:4px 10px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:36px 0 14px;flex-wrap:wrap}
+.sub h3{font-size:22px;font-weight:700}
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.asset{display:flex;flex-direction:column;gap:10px;min-width:0}
+.frame{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;max-width:100%;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(10,14,30,.12)}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.asset b{font:600 16px var(--body)}
+.asset .meta{display:flex;justify-content:space-between;gap:8px}
+.note{font-size:13px;color:var(--muted);margin-top:-6px}
+/* carousel strip */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,72vw);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;scroll-snap-align:start;display:block;border:1px solid var(--line)}
+.ctl{display:flex;gap:8px}
+.ctl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:600 18px var(--body)}
+.ctl button:hover{border-color:var(--accent)}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:20px}
+.posts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+/* captions */
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.cap .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cap p{margin:0;white-space:pre-line;font-size:14.5px}
+.cap .hs{color:var(--accent);font-size:13.5px}
+.cap button{font:600 12px var(--mono);letter-spacing:.06em;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+/* plan */
+.plan{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.plan table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px}
+.plan th{text-align:left;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line)}
+.plan td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan tr:last-child td{border-bottom:0}
+.plan td:first-child{font:600 12px var(--mono);color:var(--muted);white-space:nowrap}
+.st{font:600 11px var(--mono);letter-spacing:.06em;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.st.done{background:rgba(31,170,104,.14);color:#1a8f58}
+.st.next{background:var(--chip);color:var(--muted)}
+footer{padding-block:56px 72px}
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.close h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.close ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.close li{display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.close li b{min-width:150px}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.voice{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.voice b{font:700 18px var(--display)}
+.voice p{margin:0;font-size:14px;color:var(--muted)}
+.voice audio{width:100%}
+.fine{margin-top:28px;font-size:13px;color:var(--muted);max-width:80ch}
+@media (max-width:860px){.hero,.close{grid-template-columns:1fr}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.caps{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}.kit{align-items:flex-start}}
+@media (max-width:520px){.reels{grid-template-columns:1fr 1fr;gap:12px}.voices{grid-template-columns:1fr}.posts{gap:12px}.stats b{font-size:24px}.close li{flex-direction:column;gap:2px}}
+@media (prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
+</style>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <div class="lbl">Archit Khandelwal · content &amp; AI studio</div>
+      <h1 style="margin-top:14px">Faceless content that <em>stops the scroll</em>.</h1>
+      <p>Animated reels, carousels, posts and stories, made for three brands in three different niches. Every piece below is finished and ready to post, with captions and a month-long plan.</p>
+    </div>
+    <div class="stats" aria-label="Portfolio summary">
+      <div><b>9</b><span>reels</span></div><div><b>21</b><span>carousel slides</span></div><div><b>9</b><span>posts &amp; stories</span></div>
+    </div>
+  </div>
+</header>
+<nav class="jump" aria-label="Brands"><div class="wrap" id="jump"></div></nav>
+<section class="brand" id="voices"><div class="wrap">
+ <div class="sheet"><div><div class="lbl">Voice options</div><h2 style="margin-top:8px">Pick a voice for your brand</h2><p>Five AI voices, three in English and two in Hindi. Every reel can be made in any of them.</p></div></div>
+ <div class="voices" id="vlist"></div></div></section>
+<main id="brands"></main>
+<footer class="wrap">
+  <div class="close">
+    <div><div class="lbl">Work with me</div><h2 style="margin-top:10px">Want content like this for your brand?</h2>
+      <p style="color:var(--muted);max-width:52ch">Reply to the message this link came in, and tell me your brand and what you sell. I'll send a free sample post within 48 hours.</p></div>
+    <ul>
+      <li><b>Content package</b><span>12 posts a month: reels, carousels, posts, stories, captions and a plan</span></li>
+      <li><b>Websites</b><span>Fast, mobile-first sites and landing pages</span></li>
+      <li><b>AI chatbots</b><span>24/7 replies on your website and WhatsApp</span></li>
+      <li><b>Automation &amp; GEO</b><span>Leads that follow up on their own, and visibility in AI search</span></li>
+    </ul>
+  </div>
+  <p class="fine">Sikka Sense is a sample brand made for this portfolio. Travel photos from Unsplash. Finance content is educational, not financial advice. Prices in the travel pieces are approximate. Voiceovers are AI-generated, in English and Hindi. Travel music is royalty-free Bollywood-style music from Free Music Archive (CC BY 4.0, credited in the captions). Sound effects from Mixkit.</p>
+</footer>
+
+<script>
+const B=[
+{id:'finance',name:'Sikka Sense',niche:'Personal finance · sample brand',blurb:'Money tips for young Indians, explained with real numbers and simple charts. Dark, calm and trustworthy, with mint green for growth.',sw:['#070B17','#3DDC97','#FFC857','#7B93FF','#F4F6FB'],type:'Space Grotesk + Inter',
+ snd:'1080×1920 · voiceover + sound effects',reels:[['finance-sip','₹5,000 SIP for 30 years','27s','English voice · calm male'],['finance-sip-hi','Same reel, in Hindi','33s','Hindi voice · male'],['finance-503020','The 50/30/20 rule','27s','English voice · calm male']],story:['story-quiz','Story: money quiz'],
+ car:'5 money rules for your first salary',posts:[['post-rule-of-72','Post: the Rule of 72'],['post-myth-fact','Post: myth vs fact']],
+ caps:[['Reel · SIP math',`₹5,000 a month doesn't sound like much. Give it 30 years and it can grow to about ₹1.76 crore.\n\nYou put in ₹18 lakh. Compounding does the rest. The earlier you start, the less you need to invest.\n\nSave this, and send it to someone who keeps saying "I'll start next year."\n\nAssumes 12% p.a. average return. Mutual fund investments are subject to market risks. Not financial advice.`,'#sip #mutualfunds #compounding #personalfinance #investingforbeginners #moneytips #financeindia'],
+ ['Reel · 50/30/20',`Salary comes in. Two weeks later it's gone?\n\nTry the 50/30/20 rule:\n50% needs, 30% wants, 20% savings.\n\nOn ₹50,000 that's ₹10,000 saved every month, or ₹1.2 lakh a year. Move it on payday, before you spend anything.\n\nSave this for your next salary day.`,'#budgeting #503020rule #salary #savemoney #personalfinanceindia #moneyhabits'],
+ ['Carousel · first salary',`Just got your first salary? Do these 5 things before anything else.\n\nWhich one are you starting this month? Tell us below.`,'#firstsalary #moneyrules #emergencyfund #healthinsurance #sip #creditcard'],
+ ['Post · Rule of 72',`Want to know how long it takes to double your money? Divide 72 by the yearly return.\n\n3% takes 24 years. 12% takes about 6.`,'#ruleof72 #compoundinterest #financetips #investing']],
+ plan:[['W1','Reel','₹5,000 SIP for 30 years','done'],['W1','Carousel','5 money rules for your first salary','done'],['W1','Post','The Rule of 72','done'],['W2','Reel','The 50/30/20 rule','done'],['W2','Post','Myth vs fact: start with ₹500','done'],['W2','Story','Money quiz with poll','done'],['W3','Reel','FD vs PPF vs SIP: where should ₹1 lakh go?','next'],['W3','Carousel','How to read your salary slip','next'],['W3','Post','Emergency fund: how much do you need?','next'],['W4','Reel','3 money mistakes in your 20s','next'],['W4','Carousel','What really moves your credit score','next'],['W4','Story','Ask me anything about money','next']]},
+{id:'travel',name:'Travel Funda',niche:'Travel agency',blurb:'Bright and photo-first, with bold condensed headlines and a handwritten accent. Content that makes people save the post and DM to book.',sw:['#FF6B35','#FFD23F','#0FA3B1','#0E2A30','#FFF4E6'],type:'Anton + Caveat + Inter',
+ snd:'1080×1920 · cuts on the beat · Bollywood-style music',reels:[['travel-2027','2027 travel list: 6 trips abroad','19s','Music: “Masala Madness”, Purple Planet (CC BY 4.0)'],['travel-thailand','Thailand under ₹50,000','15s','Music: “Punjabi Bhangra Energy”, Alex Morgan (CC BY 4.0)']],story:['story-poll','Story: mountains or beaches?'],
+ car:'Kerala in 5 days',posts:[['post-hampi','Post: destination of the week'],['post-packing','Post: winter packing list']],
+ caps:[['Reel · 2027 list',`Your 2027 travel list, sorted ✈️\n\n1. Bali\n2. Vietnam\n3. Dubai\n4. Switzerland\n5. Japan\n6. Maldives\n\nWhich one are you ticking off first? Tag the friend you're going with.\nDM "2027" and we'll plan it for you.\n\nMusic: "Masala Madness" by Purple Planet Music, CC BY 4.0 (freemusicarchive.org)`,'#travel2027 #internationaltravel #bali #vietnam #dubai #switzerland #japan #maldives #travelfunda'],
+ ['Reel · Thailand budget',`5 days in Thailand for under ₹50,000 per person? Here's the math.\n\nFlights ₹24,000 · Stay ₹10,000 · Phi Phi tour ₹4,500 · Food ₹6,000 · Extras ₹3,500\nTotal: ₹48,000\n\nApprox. off-peak prices from Mumbai. DM "THAILAND" and we'll book this exact trip.\n\nMusic: "Punjabi Bhangra Energy (Short Burst)" by Alex Morgan, CC BY 4.0 (freemusicarchive.org)`,'#thailand #phuket #phiphi #budgettravel #indiantravellers #travelfunda'],
+ ['Carousel · Kerala',`Planning your first Kerala trip? Here's a 5-day route with no backtracking: Kochi, Munnar, Alleppey, Varkala.\n\nSave it now, thank us later. DM "KERALA" for a custom quote.`,'#kerala #keralatourism #munnar #alleppey #varkala #itinerary'],
+ ['Post · Hampi',`Destination of the week: Hampi 🛕\nGiant boulders, ancient temples and the best sunsets in Karnataka. Go between October and February.`,'#hampi #karnataka #unesco #heritage #weekendtrip']],
+ plan:[['W1','Reel','2027 travel list: 6 trips abroad','done'],['W1','Carousel','Kerala in 5 days','done'],['W1','Post','Destination of the week: Hampi','done'],['W2','Reel','Thailand under ₹50,000','done'],['W2','Post','Winter packing checklist','done'],['W2','Story','Poll: mountains or beaches?','done'],['W3','Reel','Dubai in 4 days: the full cost','next'],['W3','Carousel','Rajasthan in 7 days','next'],['W3','Post','Traveller of the month (client photo)','next'],['W4','Reel','5 mistakes on your first trip abroad','next'],['W4','Carousel','Budget trips abroad: Thailand, Vietnam, Bali','next'],['W4','Post','New Year early-bird offer','next']]},
+{id:'services',name:'Archit Khandelwal',niche:'My own brand · AI & web services',blurb:'Content that sells my own services: websites, AI chatbots, automation and GEO. Clean product-style visuals that show the problem and the fix.',sw:['#0A0A12','#7C5CFF','#22D3EE','#FF4D6D','#F5F5FA'],type:'Plus Jakarta Sans + Inter',
+ snd:'1080×1920 · voiceover + sound effects',reels:[['services-geo','Is AI recommending you?','24s','English voice · female'],['services-chatbot','Your website at 2 AM','27s','English voice · female'],['services-chatbot-hi','Same reel, in Hindi','33s','Hindi voice · female'],['services-automation','New lead to reply in 5 seconds','20s','English voice · female · new']],story:['story-ai-check','Story: free AI check'],
+ car:'5 signs your website is losing customers',posts:[['post-services','Post: what I build'],['post-automation','Post: lead to reply in 5 seconds']],
+ caps:[['Reel · GEO',`Your customers aren't only Googling anymore. They ask ChatGPT, Gemini and Perplexity who to hire.\n\nIf AI doesn't mention you, those customers never find you.\n\nComment "AI" and I'll check, for free, whether AI recommends your business.`,'#geo #aiseo #chatgpt #smallbusiness #digitalmarketing #localbusiness'],
+ ['Reel · chatbot',`It's 2 AM. A customer wants to book. Your team is asleep. By morning, they've booked with someone else.\n\nAn AI chatbot replies in seconds, day and night, and sends every lead to your WhatsApp.\n\nDM "BOT" and I'll build one trained on your business.`,'#aichatbot #automation #smallbusiness #whatsappbusiness #customerservice'],
+ ['Carousel · website signs',`Count how many of these apply to your website. 2 or more? You're losing customers every day.\n\nDM "AUDIT" for a free website check.`,'#websitedesign #smallbusiness #webdesign #conversion #growth'],
+ ['Reel · automation',`A new enquiry at 11 PM. Saved to your Google Sheet, answered on WhatsApp, and sent to your phone, all in 5 seconds.\n\nNo copy-paste. No missed leads. DM "AUTO" and I'll set it up for your business.`,'#automation #googlesheets #whatsappbusiness #leadgeneration #smallbusiness']],
+ plan:[['W1','Reel','Is AI recommending your business?','done'],['W1','Carousel','5 signs your website is losing customers','done'],['W1','Post','What I build','done'],['W2','Reel','Your website at 2 AM (chatbot)','done'],['W2','Post','Lead to reply in 5 seconds','done'],['W2','Story','Free AI visibility check','done'],['W3','Reel','Website makeover in 60 seconds','next'],['W3','Carousel','What is GEO? Explained simply','next'],['W3','Post','Client result (after first project)','next'],['W4','Reel','New lead to reply in 5 seconds (automation)','done'],['W4','Carousel','Website checklist before you launch','next'],['W4','Story','Behind the scenes of a 7-day build','next']]}
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('vlist').innerHTML=[['en-1','English · warm female','Clear and friendly. Used on the AI & web reels.'],['en-2','English · calm male','Steady and trustworthy. Used on the finance reels.'],['en-3','English · soft British female','Warm and gentle. Good for travel and lifestyle.'],['hi-1','Hindi · male','Simple, natural Hindi for wide reach.'],['hi-2','Hindi · female','Bright and expressive Hindi.']].map(([f,t,d])=>`<div class="voice"><span class="tag" style="align-self:flex-start">${f.startsWith('hi')?'HINDI':'ENGLISH'}</span><b>${t}</b><p>${d}</p><audio controls preload="none" src="voices/${f}.mp3"></audio></div>`).join('');
+document.getElementById('jump').innerHTML='<a href="#voices"><i style="background:var(--accent)"></i>Voices</a>'+B.map(b=>`<a href="#${b.id}"><i style="background:${b.sw[1]}"></i>${b.name}</a>`).join('');
+document.getElementById('brands').innerHTML=B.map(b=>`
+<section class="brand" id="${b.id}"><div class="wrap">
+ <div class="sheet"><div><div class="lbl">${b.niche}</div><h2 style="margin-top:8px">${b.name}</h2><p>${b.blurb}</p></div>
+  <div class="kit"><div class="sw">${b.sw.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div><span class="tag">${b.type}</span></div></div>
+ <div class="sub"><h3>Reels &amp; story</h3><span class="mono">${b.snd}</span></div>
+ <div class="reels">${b.reels.map(([f,t,d,n])=>`<div class="asset"><div class="frame"><video src="reels/${f}.mp4" poster="posters/${f}.jpg" controls playsinline preload="none"></video></div><div class="meta"><b>${t}</b><span class="mono">MP4 · ${d}</span></div><span class="note">${n}</span></div>`).join('')}
+  <div class="asset"><div class="frame"><img src="img/${b.id}/${b.story[0]}.jpg" alt="${b.story[1]}" loading="lazy"></div><div class="meta"><b>${b.story[1].replace('Story: ','')}</b><span class="mono">STORY</span></div></div></div>
+ <div class="sub"><h3>Carousel: ${b.car}</h3><div class="ctl"><button aria-label="Previous slide" data-dir="-1" data-for="st-${b.id}">←</button><button aria-label="Next slide" data-dir="1" data-for="st-${b.id}">→</button></div></div>
+ <div class="strip" id="st-${b.id}">${[1,2,3,4,5,6,7].map(i=>`<img src="img/${b.id}/carousel-${i}.jpg" alt="${b.car}, slide ${i} of 7" loading="lazy">`).join('')}</div>
+ <div class="sub"><h3>Posts</h3><span class="mono">1080×1350 · 4:5</span></div>
+ <div class="posts">${b.posts.map(([f,t])=>`<div class="asset"><img src="img/${b.id}/${f}.jpg" alt="${t}" loading="lazy"><b>${t.replace('Post: ','')}</b></div>`).join('')}</div>
+ <div class="sub"><h3>Ready-to-post captions</h3><span class="mono">COPY &amp; PASTE</span></div>
+ <div class="caps">${b.caps.map(([t,c,h],i)=>`<div class="cap"><div class="top"><span class="lbl">${t}</span><button data-cap="${b.id}-${i}">Copy</button></div><p id="c-${b.id}-${i}">${esc(c)}</p><p class="hs" id="h-${b.id}-${i}">${h}</p></div>`).join('')}</div>
+ <div class="sub"><h3>Month plan: 12 posts</h3><span class="mono">${b.plan.filter(p=>p[3]=='done').length} MADE · ${b.plan.filter(p=>p[3]!='done').length} PLANNED</span></div>
+ <div class="plan"><table><thead><tr><th>Week</th><th>Format</th><th>Topic</th><th>Status</th></tr></thead><tbody>${b.plan.map(([w,f,t,s])=>`<tr><td>${w}</td><td>${f}</td><td>${t}</td><td><span class="st ${s}">${s=='done'?'MADE · ABOVE':'PLANNED'}</span></td></tr>`).join('')}</tbody></table></div>
+</div></section>`).join('');
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-dir]');
+ if(d){const s=document.getElementById(d.dataset.for);s.scrollBy({left:+d.dataset.dir*(s.firstElementChild.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+ const c=e.target.closest('[data-cap]');
+ if(c){const k=c.dataset.cap,txt=document.getElementById('c-'+k).textContent+'\n\n'+document.getElementById('h-'+k).textContent;
+  const ok=()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1600)};
+  const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('c-'+k));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);c.textContent='Selected';setTimeout(()=>c.textContent='Copy',1600)};
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(_){fb()}}
+});
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
+</script>
+
+<a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Archit's portfolio</a></body></html>

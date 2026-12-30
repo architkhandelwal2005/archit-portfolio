@@ -1,0 +1,633 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Saathi Store Assistant</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&display=swap">
+<style>
+/* Layout: one left-aligned column (max 1180px): intro + view switch, one framed "screen" per view, then a capability strip */
+:root{
+  --bg:#F1F3F8; --surface:#FFFFFF; --ink:#141A2E; --muted:#58617D; --line:#DADFEA;
+  --accent:#2443B8; --accent-soft:#E4E9F9; --spice:#9A6410;
+  --good:#1D7448; --good-soft:#E2F3E9; --warn:#8F5600; --warn-soft:#FBEED6; --quiet-soft:#EBEEF4;
+  --shadow:0 1px 2px rgba(20,26,46,.06),0 10px 30px rgba(20,26,46,.08);
+  --f-display:"Rozha One",Georgia,"Times New Roman",serif;
+  --f-body:"Hind",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1020; --surface:#131A2E; --ink:#E6EAF5; --muted:#9AA3C1; --line:#26304D;
+  --accent:#8199FF; --accent-soft:#1B2550; --spice:#E8B24A;
+  --good:#62CC93; --good-soft:#143323; --warn:#F2B661; --warn-soft:#3A2A10; --quiet-soft:#1A2240;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1020; --surface:#131A2E; --ink:#E6EAF5; --muted:#9AA3C1; --line:#26304D;
+  --accent:#8199FF; --accent-soft:#1B2550; --spice:#E8B24A;
+  --good:#62CC93; --good-soft:#143323; --warn:#F2B661; --warn-soft:#3A2A10; --quiet-soft:#1A2240;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f-body)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px;display:flex;flex-direction:column;gap:28px}
+.intro{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--spice)}
+h1{margin:0;font:400 clamp(32px,5vw,50px)/1.08 var(--f-display);text-wrap:balance}
+.lede{margin:0;font-size:17px;color:var(--muted);max-width:65ch}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--quiet-soft);border:1px solid var(--line);border-radius:999px;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:var(--muted);font:600 14px/1 var(--f-body);padding:11px 18px 9px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.note{margin:0;font-size:13px;color:var(--muted)}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.frame-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--quiet-soft)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.url{flex:1;min-width:0;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px 1px;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{margin:10px 2px 0;font-size:14px;color:var(--muted)}
+.hint q{color:var(--ink)}
+
+/* Storefront: depicts a real website, so it keeps its own light look in both themes */
+.store{--s-bg:#FFFFFF;--s-ink:#1A2140;--s-muted:#5E6684;--s-line:#E2E6F0;--s-blue:#1C3A9C;--s-tile:#F3F5FB;--s-gold:#C98A1A;background:var(--s-bg);color:var(--s-ink);color-scheme:light}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 384px}
+.shop-main{min-width:0;padding:0 0 24px}
+.s-nav{display:flex;align-items:center;gap:20px;padding:16px 24px;border-bottom:1px solid var(--s-line)}
+.s-brand{font:400 24px/1 var(--f-display);color:var(--s-blue)}
+.s-links{display:flex;gap:18px;font-size:14px;color:var(--s-muted);flex:1}
+.s-cart{margin-left:auto;font-size:14px;font-weight:600}
+.s-cart b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--s-blue);color:#fff;font-size:12px;margin-left:4px;padding:2px 6px 0}
+.s-hero{padding:28px 24px 22px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--s-line);background:linear-gradient(90deg,#EDF1FC,#FFFFFF)}
+.s-hero .k{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--s-gold)}
+.s-hero h2{margin:0;font:400 clamp(24px,3.4vw,34px)/1.1 var(--f-display);color:var(--s-blue);text-wrap:balance}
+.s-hero p{margin:0;font-size:14px;color:var(--s-muted)}
+.s-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px;padding:22px 24px 0}
+.s-card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.s-img svg,.pthumb svg{display:block;width:100%;height:auto;border-radius:10px}
+.s-card h3{margin:4px 0 0;font-size:14px;font-weight:600;line-height:1.3}
+.s-price{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.s-price span{font-weight:400;color:var(--s-muted);margin-left:6px}
+.s-add{margin-top:auto;border:1px solid var(--s-blue);background:#fff;color:var(--s-blue);border-radius:8px;padding:7px 10px 5px;font:600 13px/1.2 var(--f-body);cursor:pointer}
+.s-add:hover{background:#EEF2FC}
+.dock{border-left:1px solid var(--s-line);background:var(--s-tile);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:12px}
+
+/* Chat widget (accent comes from store settings via --w) */
+.widget{--w:#1C3A9C;width:100%;display:flex;flex-direction:column;height:580px;background:#fff;border:1px solid var(--s-line);border-radius:16px;box-shadow:0 14px 40px rgba(26,33,64,.18);overflow:hidden;color:var(--s-ink)}
+.w-head{background:var(--w);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.w-ava{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font:400 19px/1 var(--f-display);padding-top:3px}
+.w-title{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.w-title b{font-size:15px}
+.w-title small{font-size:12px;opacity:.85}
+.w-title small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#6BE29A;margin-right:5px;vertical-align:1px}
+.w-x{margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1}
+.w-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:#F6F8FC}
+.msg{display:flex;flex-direction:column;gap:8px;max-width:90%;align-self:flex-start}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.bubble{padding:9px 12px 7px;border-radius:14px;font-size:14px;line-height:1.45}
+.bot .bubble{background:#fff;border:1px solid var(--s-line);border-bottom-left-radius:4px}
+.me .bubble{background:var(--w);color:#fff;border-bottom-right-radius:4px}
+.plist{margin:6px 0 0;padding-left:18px}
+.pcards{display:flex;flex-direction:column;gap:6px;width:100%}
+.pcard{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--s-line);border-radius:12px;padding:7px 8px}
+.pthumb svg{border-radius:8px}
+.pinfo{display:flex;flex-direction:column;line-height:1.3;min-width:0;font-size:13px}
+.pinfo b{font-weight:600}
+.pinfo span{color:var(--s-muted);font-variant-numeric:tabular-nums}
+.pinfo em{font-style:normal;color:#A35A00;font-size:12px;font-weight:600}
+.padd{border:0;background:var(--w);color:#fff;border-radius:8px;padding:7px 11px 5px;font:600 12px/1.2 var(--f-body);cursor:pointer}
+.ocard{background:#fff;border:1px solid var(--s-line);border-radius:12px;padding:12px;width:100%;font-size:13px}
+.ohead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.opill{background:#E6F4EC;color:#1D6B43;border-radius:999px;padding:2px 9px 0;font-size:12px;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.steps li{position:relative;padding:0 0 10px 20px;display:flex;justify-content:space-between;gap:8px;color:var(--s-muted)}
+.steps li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid #C6CCDA;background:#fff}
+.steps li::after{content:"";position:absolute;left:5px;top:15px;bottom:0;width:2px;background:#E2E6F0}
+.steps li:last-child::after{display:none}
+.steps li.done{color:var(--s-ink)}
+.steps li.done::before{background:var(--w);border-color:var(--w)}
+.steps small{font-variant-numeric:tabular-nums}
+.oeta{margin:4px 0 0;padding-top:8px;border-top:1px solid var(--s-line)}
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#A9B1C6;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--s-line);background:#fff;scrollbar-width:thin}
+.chip{flex:none;white-space:nowrap;border:1px solid color-mix(in srgb,var(--w) 35%,#fff);color:var(--w);background:#fff;border-radius:999px;padding:5px 12px 3px;font:500 13px/1.3 var(--f-body);cursor:pointer}
+.chip:hover{background:color-mix(in srgb,var(--w) 8%,#fff)}
+.w-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--s-line);background:#fff}
+.w-form input{flex:1;min-width:0;border:1px solid var(--s-line);border-radius:999px;padding:9px 14px 7px;font:400 14px/1.2 var(--f-body);color:var(--s-ink);background:#fff}
+.w-send{background:var(--w);color:#fff;border:0;border-radius:999px;padding:0 16px;font:600 14px/1 var(--f-body);cursor:pointer}
+.w-foot{margin:0;padding:0 12px 8px;background:#fff;font-size:11px;color:var(--s-muted);text-align:center}
+.launcher{width:58px;height:58px;border-radius:50%;border:0;background:var(--w);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(26,33,64,.25)}
+
+/* Owner admin (follows the viewer's theme) */
+.admin{display:grid;grid-template-columns:190px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px;background:var(--quiet-soft)}
+.side .app{display:flex;align-items:center;gap:8px;padding:0 8px 14px;font-weight:600}
+.side .app i{width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--surface);display:grid;place-items:center;font:400 15px/1 var(--f-display);font-style:normal;padding-top:2px}
+.side button{text-align:left;border:0;background:transparent;color:var(--muted);font:500 14px/1.2 var(--f-body);padding:9px 10px 7px;border-radius:8px;cursor:pointer}
+.side button:hover{background:var(--surface);color:var(--ink)}
+.amain{padding:24px;display:flex;flex-direction:column;gap:32px;min-width:0}
+.sec{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.sec-head h2{margin:0;font:400 26px/1.1 var(--f-display)}
+.tag{font-size:12px;font-weight:600;color:var(--muted);background:var(--quiet-soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .k{font-size:13px;color:var(--muted)}
+.tile .v{font-size:clamp(21px,2.4vw,28px);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile .d{font-size:13px;color:var(--good)}
+.tile .d.n{color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;background:var(--surface)}
+.card h3{margin:0 0 2px;font-size:15px;font-weight:600}
+.card .sub{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart .grid{stroke:var(--line)}
+.chart .axis{fill:var(--muted);font:400 11px var(--f-body)}
+.chart .area{fill:var(--accent);opacity:.13}
+.chart .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .end,.chart .hdot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.chart .endlabel{fill:var(--ink);font:600 12px var(--f-body)}
+.chart .cross{stroke:var(--muted);stroke-dasharray:3 3}
+.tip{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:12px;padding:4px 8px 2px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--quiet-soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:0 10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.t{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px 0}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.quiet{background:var(--quiet-soft);color:var(--muted)}
+.settings{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.set-form{display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.field>label,.field legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.field input[type=text],.field textarea{font:400 14px/1.4 var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px 7px;resize:vertical;width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg input,.sw-set input,.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{padding:7px 14px 5px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
+.seg input:checked+label{background:var(--accent-soft);border-color:var(--accent)}
+.seg input:focus-visible+label,.sw-set input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.sw-set{display:flex;gap:12px;flex-wrap:wrap}
+.sw-set label{width:30px;height:30px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.sw-set input:checked+label{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.toggle{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;cursor:pointer}
+.toggle span:last-child{display:flex;flex-direction:column;font-size:14px;line-height:1.35}
+.toggle small{color:var(--muted);font-size:13px}
+.sw{width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.toggle input:checked+.sw{background:var(--accent)}
+.toggle input:checked+.sw::after{transform:translateX(16px)}
+.toggle input:focus-visible+.sw{outline:2px solid var(--accent);outline-offset:2px}
+.saved{margin:0;font-size:13px;color:var(--good);font-weight:500}
+.preview{position:sticky;top:16px;display:flex;flex-direction:column;gap:8px}
+.preview .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.preview .store{border-radius:16px;padding:14px;background:var(--s-tile)}
+.widget.mini{height:auto}
+.widget.mini .w-log{max-height:none}
+
+/* Capability strip */
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cap{border-top:2px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.cap h3{margin:0;font-size:16px;font-weight:600}
+.cap p{margin:0;font-size:14px;color:var(--muted)}
+.built{margin:0;font-size:14px;color:var(--muted);max-width:75ch}
+.built b{color:var(--ink);font-weight:600}
+
+@media (max-width:1000px){
+  .shop{grid-template-columns:minmax(0,1fr)}
+  .dock{border-left:0;border-top:1px solid var(--s-line);align-items:stretch}
+  .launcher{align-self:flex-end}
+  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .settings{grid-template-columns:minmax(0,1fr)}
+  .preview{position:static}
+}
+@media (max-width:780px){
+  .admin{grid-template-columns:minmax(0,1fr)}
+  .side{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px}
+  .side .app{padding:0 10px 0 4px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .amain{padding:18px 14px}
+  .s-links{display:none}
+  .s-nav,.s-hero,.s-grid{padding-left:16px;padding-right:16px}
+}
+@media (max-width:520px){
+  .caps{grid-template-columns:minmax(0,1fr)}
+  .s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .dock{padding:10px}
+  .widget{height:560px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<main class="page">
+  <header class="intro">
+    <p class="eyebrow">Sample project · AI shopping assistant for Shopify stores</p>
+    <h1>Saathi helps shoppers find the right thing and checks out with them</h1>
+    <p class="lede">Shoppers ask in their own words. Saathi suggests products within their budget, answers delivery and return questions, and tracks orders. The store owner sets it up and sees the results from their admin.</p>
+    <div class="row">
+      <div class="tabs" role="tablist" aria-label="Choose a view">
+        <button class="tab" role="tab" id="tab-shopper" data-view="shopper" aria-selected="true">Shopper's view</button>
+        <button class="tab" role="tab" id="tab-owner" data-view="owner" aria-selected="false">Store owner's view</button>
+      </div>
+      <p class="note">Working demo with a made-up store. Replies come from a built-in script; no real store or AI service is connected.</p>
+    </div>
+  </header>
+
+  <section id="view-shopper" aria-labelledby="tab-shopper">
+    <div class="frame">
+      <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">neelmitti.demo / diwali-edit</span></div>
+      <div class="shop store">
+        <div class="shop-main">
+          <div class="s-nav"><span class="s-brand">Neel Mitti</span><nav class="s-links" aria-label="Store menu"><span>Shop all</span><span>Diwali edit</span><span>Gifts</span><span>Our artisans</span></nav><span class="s-cart">Cart<b id="cart-count">0</b></span></div>
+          <div class="s-hero"><p class="k">Hand-painted in Jaipur since 1998</p><h2>Blue pottery for the festive season</h2><p>Free shipping above ₹999 · Cash on delivery available</p></div>
+          <div class="s-grid" id="grid"></div>
+        </div>
+        <div class="dock">
+          <div class="widget" id="widget">
+            <div class="w-head"><span class="w-ava" data-bot-initial>S</span><span class="w-title"><b data-bot-name>Saathi</b><small>Replies instantly</small></span><button class="w-x" id="w-close" aria-label="Close chat">×</button></div>
+            <div class="w-log" id="log" aria-live="polite"></div>
+            <div class="chips" id="chips"></div>
+            <form class="w-form" id="w-form"><label class="vh" for="w-input">Message</label><input id="w-input" type="text" autocomplete="off" placeholder="Ask about products, delivery, orders…"><button class="w-send" type="submit">Send</button></form>
+            <p class="w-foot">Powered by Saathi</p>
+          </div>
+          <button class="launcher" id="launcher" hidden aria-label="Open chat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Try asking: <q>something for Diwali under 1200</q>, <q>is COD available?</q>, <q>track order 2231</q>, <q>my plate arrived broken</q> or <q>talk to a person</q>.</p>
+  </section>
+
+  <section id="view-owner" aria-labelledby="tab-owner" hidden>
+    <div class="frame">
+      <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">Store admin / Apps / Saathi</span></div>
+      <div class="admin">
+        <div class="side">
+          <span class="app"><i>S</i>Saathi</span>
+          <button data-jump="sec-overview">Overview</button>
+          <button data-jump="sec-chats">Conversations</button>
+          <button data-jump="sec-settings">Settings</button>
+        </div>
+        <div class="amain">
+          <section class="sec" id="sec-overview">
+            <div class="sec-head"><h2>Overview</h2><span class="tag">Last 30 days · sample numbers</span></div>
+            <div class="tiles">
+              <div class="tile"><span class="k">Conversations</span><span class="v">1,142</span><span class="d">▲ 18% vs previous 30 days</span></div>
+              <div class="tile"><span class="k">Sales from chats</span><span class="v">₹1,86,400</span><span class="d">▲ 24% vs previous 30 days</span></div>
+              <div class="tile"><span class="k">Chats that led to an order</span><span class="v">8.4%</span><span class="d">▲ 1.1 points</span></div>
+              <div class="tile"><span class="k">Answered without your team</span><span class="v">92%</span><span class="d n">91 chats sent to your team</span></div>
+            </div>
+            <div class="two">
+              <div class="card"><h3>Chats per day</h3><p class="sub">Last 14 days. Hover for daily counts.</p><div class="chart" id="chart"><svg id="chart-svg" viewBox="0 0 560 200" role="img" aria-label="Chats per day rose from 34 to 63 over the last 14 days"></svg><div class="tip" id="tip" hidden></div></div></div>
+              <div class="card"><h3>What shoppers ask most</h3><p class="sub">Number of chats, last 30 days</p><ul class="bars" id="bars"></ul></div>
+            </div>
+          </section>
+          <section class="sec" id="sec-chats">
+            <div class="sec-head"><h2>Recent conversations</h2></div>
+            <div class="card tbl-wrap"><table><thead><tr><th>When</th><th>Shopper asked</th><th>Outcome</th></tr></thead><tbody id="recent"></tbody></table></div>
+          </section>
+          <section class="sec" id="sec-settings">
+            <div class="sec-head"><h2>Settings</h2><span class="tag">Try changing these, then open the shopper's view</span></div>
+            <div class="settings">
+              <form class="set-form" id="settings">
+                <div class="field"><label for="set-name">Assistant name</label><input type="text" id="set-name" maxlength="20"></div>
+                <div class="field"><label for="set-welcome">Welcome message</label><textarea id="set-welcome" rows="3" maxlength="160"></textarea></div>
+                <fieldset class="field"><legend>Tone of voice</legend><div class="seg">
+                  <input type="radio" name="tone" id="tone-friendly" value="friendly"><label for="tone-friendly">Friendly</label>
+                  <input type="radio" name="tone" id="tone-professional" value="professional"><label for="tone-professional">Professional</label>
+                  <input type="radio" name="tone" id="tone-playful" value="playful"><label for="tone-playful">Playful</label>
+                </div></fieldset>
+                <fieldset class="field"><legend>Chat color</legend><div class="sw-set" id="swatches"></div></fieldset>
+                <fieldset class="field"><legend>Features</legend>
+                  <label class="toggle"><input type="checkbox" id="set-cards"><span class="sw"></span><span><b>Product cards</b><small>Show a picture, price and Add to cart button</small></span></label>
+                  <label class="toggle"><input type="checkbox" id="set-orders"><span class="sw"></span><span><b>Order tracking</b><small>Shoppers check order status with their order number</small></span></label>
+                  <label class="toggle"><input type="checkbox" id="set-discount"><span class="sw"></span><span><b>First-order discount</b><small>Share code NAMASTE10 when someone asks about offers</small></span></label>
+                  <label class="toggle"><input type="checkbox" id="set-handoff"><span class="sw"></span><span><b>Hand over to your team</b><small>Send complaints and bulk orders to you with the full chat</small></span></label>
+                </fieldset>
+                <p class="saved" id="saved" aria-live="polite">Changes go live on your store right away.</p>
+              </form>
+              <div class="preview">
+                <span class="lbl">Live preview</span>
+                <div class="store"><div class="widget mini" id="pv">
+                  <div class="w-head"><span class="w-ava" data-bot-initial>S</span><span class="w-title"><b data-bot-name>Saathi</b><small>Replies instantly</small></span></div>
+                  <div class="w-log" id="pv-log"></div>
+                </div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="caps" aria-label="What Saathi does">
+    <div class="cap"><h3>Finds the right product</h3><p>Understands budget, occasion and who it's for, then shows matching products with an Add to cart button.</p></div>
+    <div class="cap"><h3>Answers store questions</h3><p>Delivery times, cash on delivery, returns and care instructions, at any hour.</p></div>
+    <div class="cap"><h3>Tracks orders</h3><p>Shoppers type their order number and see where the parcel is. Fewer "where is my order" messages for your team.</p></div>
+    <div class="cap"><h3>Knows when to hand over</h3><p>Complaints and bulk orders go to a person, with the whole chat attached.</p></div>
+  </section>
+  <p class="built"><b>How the real version works:</b> it installs as a Shopify app. The chat bubble is switched on from the theme editor with no code, it reads the store's live products and orders, and Claude AI writes the replies.</p>
+</main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Store catalog (made-up store) ---------- */
+const P=[
+ {id:'mug',name:'Blue Pottery Coffee Mug',price:649,art:'mug',tags:['mug','coffee','tea','blue','gift','kitchen'],stock:14,rating:4.8},
+ {id:'vase',name:'Floral Blue Pottery Vase, 8 in',price:1450,art:'vase',tags:['vase','decor','blue','gift','housewarming','wedding'],stock:3,rating:4.9},
+ {id:'diya',name:'Brass Diya Set of 4',price:1099,art:'diya',tags:['diya','diwali','brass','gift','decor'],stock:5,rating:4.9},
+ {id:'cushion',name:'Block-Print Cushion Covers, set of 2',price:1199,art:'cushion',tags:['cushion','decor','blue','housewarming','gift'],stock:9,rating:4.7},
+ {id:'planter',name:'Terracotta Hanging Planter',price:899,art:'planter',tags:['plant','eco','decor','gift'],stock:22,rating:4.6},
+ {id:'candle',name:'Sandalwood Candle in Clay Jar',price:549,art:'candle',tags:['candle','relax','diwali','gift','eco'],stock:31,rating:4.5},
+ {id:'plates',name:'Blue Pottery Dinner Plates, set of 4',price:2799,art:'plates',tags:['plates','kitchen','blue','wedding','housewarming','gift'],stock:7,rating:4.8},
+ {id:'teaset',name:'Ceramic Tea Set, kettle and 4 cups',price:3499,art:'teaset',tags:['tea','kitchen','blue','gift','wedding','housewarming'],stock:4,rating:4.9},
+ {id:'rug',name:'Handwoven Jute Rug, 3 x 5 ft',price:2350,art:'rug',tags:['rug','decor','eco'],stock:11,rating:4.4},
+ {id:'dish',name:'Blue Pottery Soap Dish',price:349,art:'dish',tags:['bathroom','blue','gift'],stock:40,rating:4.6},
+ {id:'runner',name:'Indigo Table Runner',price:799,art:'runner',tags:['kitchen','blue','decor','diwali'],stock:18,rating:4.5},
+ {id:'chime',name:'Brass Bell Wind Chime',price:1299,art:'chime',tags:['chime','brass','decor','plant','gift'],stock:6,rating:4.7}
+];
+
+/* ---------- Product illustrations ---------- */
+function art(type){
+ const B='#1C3A9C',B2='#4A6BD8',CL='#C2643A',CL2='#E08A5E',LF='#3E8B5A',BR='#C9962E',BR2='#E8C463',FL='#F29A1F',JU='#C8A56A',JU2='#A9844A';
+ const tile={mug:'#E7ECFA',vase:'#EDF1FB',planter:'#F5EAE2',cushion:'#E5EAF7',diya:'#F7EEDB',candle:'#F6E9E1',plates:'#E9EEFA',rug:'#F2EBDD',teaset:'#E8EDF9',dish:'#EAF0FA',runner:'#E6EBF6',chime:'#F5EEDD'}[type];
+ let g='';
+ const flame=(x,y)=>`<path d="M${x} ${y}q6 8 0 14q-6-6 0-14z" fill="${FL}"/>`;
+ switch(type){
+  case 'mug':g=`<rect x="40" y="27" width="34" height="40" rx="5" fill="${B}"/><path d="M74 36q14 0 14 12t-14 12" fill="none" stroke="${B}" stroke-width="5"/><rect x="40" y="31" width="34" height="3" fill="${B2}"/><circle cx="57" cy="49" r="8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="57" cy="49" r="2.6" fill="#fff"/>`;break;
+  case 'vase':g=`<path d="M53 14h14v8q16 9 16 30 0 21-23 21T37 52q0-21 16-30z" fill="${B}"/><circle cx="60" cy="48" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="60" cy="48" r="3" fill="#fff"/><path d="M46 62q14 6 28 0" stroke="${B2}" stroke-width="3" fill="none"/><rect x="51" y="14" width="18" height="4" rx="2" fill="${B2}"/>`;break;
+  case 'planter':g=`<path d="M60 6L44 44M60 6L76 44" stroke="${JU2}" stroke-width="1.5"/><ellipse cx="51" cy="37" rx="10" ry="5" fill="${LF}" transform="rotate(-32 51 37)"/><ellipse cx="69" cy="37" rx="10" ry="5" fill="${LF}" transform="rotate(32 69 37)"/><ellipse cx="60" cy="31" rx="4.5" ry="10" fill="${LF}"/><path d="M42 44h36l-6 28H48z" fill="${CL}"/><rect x="42" y="44" width="36" height="5" fill="${CL2}"/>`;break;
+  case 'cushion':g=`<rect x="28" y="18" width="64" height="54" rx="13" fill="${B}"/>`;for(let r=0;r<3;r++)for(let c=0;c<3;c++)g+=`<path d="M${44+c*16} ${30+r*15}l5 5-5 5-5-5z" fill="#fff" opacity=".9"/>`;break;
+  case 'diya':g=`<path d="M22 56q14 14 28 0z" fill="${BR}"/><path d="M70 56q14 14 28 0z" fill="${BR}"/><path d="M44 62q16 16 32 0z" fill="${BR2}"/>`+flame(36,42)+flame(84,42)+flame(60,47);break;
+  case 'candle':g=`<rect x="42" y="36" width="36" height="36" rx="6" fill="${CL}"/><rect x="42" y="58" width="36" height="4" fill="${CL2}"/><ellipse cx="60" cy="37" rx="18" ry="4" fill="#F3E3C8"/><path d="M60 37v-6" stroke="#3a2a1a" stroke-width="1.5"/>`+flame(60,17);break;
+  case 'plates':g=`<circle cx="60" cy="45" r="31" fill="#fff" stroke="${B}" stroke-width="2"/><circle cx="60" cy="45" r="23" fill="none" stroke="${B}" stroke-width="5"/><circle cx="60" cy="45" r="13" fill="none" stroke="${B2}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="60" cy="45" r="5" fill="${B2}"/>`;break;
+  case 'rug':g=`<rect x="26" y="20" width="68" height="50" fill="${JU}"/><rect x="26" y="31" width="68" height="4" fill="${JU2}"/><rect x="26" y="55" width="68" height="4" fill="${JU2}"/><path d="M50 45l10-7 10 7-10 7z" fill="${B}"/>`;for(let i=0;i<9;i++)g+=`<path d="M${30+i*7.5} 70v6M${30+i*7.5} 20v-6" stroke="${JU2}" stroke-width="1.5"/>`;break;
+  case 'teaset':g=`<ellipse cx="50" cy="50" rx="19" ry="17" fill="${B}"/><path d="M33 48q-10-3-13-14" stroke="${B}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M68 42q9 0 9 9t-9 9" stroke="${B}" stroke-width="4" fill="none"/><rect x="43" y="29" width="14" height="5" rx="2" fill="${B2}"/><circle cx="50" cy="50" r="6" fill="none" stroke="#fff" stroke-width="2"/><rect x="80" y="54" width="16" height="13" rx="3" fill="${B2}"/><rect x="82" y="66" width="12" height="2" fill="${B}"/>`;break;
+  case 'dish':g=`<ellipse cx="60" cy="50" rx="30" ry="13" fill="${B}"/><ellipse cx="60" cy="48" rx="22" ry="8" fill="#fff"/><ellipse cx="60" cy="48" rx="10" ry="3.5" fill="${B2}"/>`;break;
+  case 'runner':g=`<rect x="12" y="31" width="96" height="28" fill="${B}"/>`;for(let i=0;i<6;i++)g+=`<path d="M${22+i*15} 45l6-7 6 7-6 7z" fill="#fff" opacity=".9"/>`;g+=`<path d="M12 35h96M12 55h96" stroke="${B2}" stroke-width="1.5"/>`;break;
+  case 'chime':g=`<rect x="32" y="14" width="56" height="5" rx="2" fill="${BR}"/>`;[[40,40],[50,52],[60,60],[70,52],[80,40]].forEach(([x,y])=>{g+=`<path d="M${x} 19V${y}" stroke="${JU2}" stroke-width="1"/><path d="M${x-5} ${y+10}q0-10 5-10t5 10z" fill="${BR}"/><circle cx="${x}" cy="${y+12}" r="1.6" fill="${BR2}"/>`});break;
+ }
+ return `<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="${tile}"/>${g}</svg>`;
+}
+
+/* ---------- Settings ---------- */
+const ACCENTS={cobalt:['#1C3A9C','Cobalt'],turmeric:['#94600C','Turmeric'],forest:['#2C6A4D','Forest'],rose:['#A8345A','Rose'],charcoal:['#262A35','Charcoal']};
+const DEFAULTS={name:'Saathi',welcome:'Namaste! I can help you find a gift, check delivery to your city or track an order.',tone:'friendly',accent:'cobalt',cards:true,orders:true,discount:true,handoff:true};
+const S=Object.assign({},DEFAULTS);
+try{const raw=localStorage.getItem('saathi-settings');if(raw)Object.assign(S,JSON.parse(raw));}catch(e){}
+if(!ACCENTS[S.accent])S.accent='cobalt';
+const save=()=>{try{localStorage.setItem('saathi-settings',JSON.stringify(S))}catch(e){}};
+
+const TONES={
+ friendly:{greet:'Hello! What are you shopping for today?',thanks:'Happy to help! Anything else you need?',
+  found:c=>`Here are a few I think you'll love${c}:`,none:c=>`I couldn't find an exact match${c}, but these come close:`,
+  fallback:"I didn't quite catch that. I can suggest products, answer delivery questions or track an order. Try one of these:",
+  added:(n,t,g)=>`Added ${n} to your cart. Your total is ${t}.`+(g>0?` Add ${fmt(g)} more for free shipping.`:` You've unlocked free shipping!`),more:'Here are a few more:'},
+ professional:{greet:'Welcome. How can I help you today?',thanks:"You're welcome. Is there anything else I can help with?",
+  found:c=>`These products match your request${c}:`,none:c=>`There are no exact matches${c}. The closest options are:`,
+  fallback:'I can help with product suggestions, delivery and returns, or order tracking. Please choose an option below or rephrase your question.',
+  added:(n,t,g)=>`${n} has been added. Cart total: ${t}.`+(g>0?' Free shipping applies from ₹999.':' This order qualifies for free shipping.'),more:'Additional options:'},
+ playful:{greet:'Hey there! Hunting for something pretty?',thanks:'Anytime! Shout if you need more ideas.',
+  found:c=>`Ooh, good one! Take a look at these${c}:`,none:c=>`Hmm, nothing exact${c}. How about these instead?`,
+  fallback:"Oops, that one went over my head! I'm great at gift ideas, delivery questions and tracking orders. Pick one:",
+  added:(n,t,g)=>`${n} is in your cart! Total so far: ${t}.`+(g>0?` Just ${fmt(g)} more and shipping's on us.`:" And shipping's on us!"),more:'Round two, coming up:'}
+};
+
+/* ---------- Simulated assistant ---------- */
+const CONCEPTS={
+ gift:['gift','gifts','present','birthday','anniversary','mom','mother','maa','dad','father','wife','husband','sister','brother','friend'],
+ diwali:['diwali','festival','festive','puja','pooja','deepavali'],wedding:['wedding','marriage','shaadi'],housewarming:['housewarming','new home','griha pravesh'],
+ tea:['tea','chai'],coffee:['coffee'],kitchen:['kitchen','dining','dinner','table','serving'],decor:['decor','decoration','living room','shelf','sofa','wall'],
+ plant:['plant','plants','garden','balcony'],eco:['eco','sustainable','natural','plastic free'],bathroom:['bathroom','bath','soap'],relax:['relax','calm','scented','aroma','fragrance'],
+ blue:['blue','indigo','cobalt'],brass:['brass','metal'],mug:['mug','mugs','cup','cups'],vase:['vase','flower','flowers'],cushion:['cushion','cushions','pillow'],
+ candle:['candle','candles'],rug:['rug','carpet','mat'],plates:['plate','plates','dinnerware'],diya:['diya','diyas','lamp','lamps'],chime:['chime','bell','bells']
+};
+const LABEL={diwali:' for Diwali',wedding:' for a wedding',housewarming:' for a housewarming',tea:' for tea lovers',kitchen:' for the dining table',plant:' for the balcony',bathroom:' for the bathroom',relax:' to unwind with',gift:' as a gift'};
+const WHO=[[/\b(mom|mother|maa)\b/,' for your mom'],[/\b(dad|father)\b/,' for your dad'],[/\bsister\b/,' for your sister'],[/\bwife\b/,' for your wife'],[/\bhusband\b/,' for your husband'],[/\bfriend\b/,' for your friend']];
+const DEFAULT_CHIPS=['Gift for my mom under ₹1500','Something for Diwali','Track my order','Is COD available?'];
+let last={all:[],shown:[],offset:0}, awaitingOrder=false;
+
+const conceptsOf=t=>Object.keys(CONCEPTS).filter(k=>CONCEPTS[k].some(w=>new RegExp('\\b'+w+'\\b').test(t)));
+function budget(t){
+ const num=s=>{s=s.replace(/,/g,'').trim();const k=/k$/.test(s);const v=parseFloat(s);return k?v*1000:v;};
+ const cur='(?:rs\\.?|₹|inr)?\\s*', n='([\\d.,]+\\s*k?)\\b';
+ let m=t.match(new RegExp('between\\s*'+cur+n+'\\s*(?:and|to|-)\\s*'+cur+n));
+ if(m)return{min:num(m[1]),max:num(m[2])};
+ let max=null,min=null;
+ m=t.match(new RegExp('(?:under|below|less than|upto|up to|within|max|maximum|budget|<)\\s*(?:of|is)?\\s*'+cur+n));if(m)max=num(m[1]);
+ m=t.match(new RegExp('(?:above|over|more than|at least|>)\\s*'+cur+n));if(m)min=num(m[1]);
+ if(max==null&&min==null){m=t.match(new RegExp('(?:rs\\.?|₹|inr)\\s*'+n));if(m)max=num(m[1]);}
+ if(isNaN(max))max=null;if(isNaN(min))min=null;
+ return{min,max};
+}
+function ctxText(t,cs,b){
+ let c='';const w=WHO.find(x=>x[0].test(t));
+ if(w)c=w[1];else{const k=cs.find(k=>LABEL[k]);if(k)c=LABEL[k];}
+ if(b.min!=null&&b.max!=null)c+=` between ${fmt(b.min)} and ${fmt(b.max)}`;
+ else if(b.max!=null)c+=` under ${fmt(b.max)}`;else if(b.min!=null)c+=` above ${fmt(b.min)}`;
+ return c;
+}
+function productReply(list,text,extraChips){
+ last={all:list,shown:list.slice(0,3),offset:3};
+ const chips=[];if(list.length>3)chips.push('Show more');chips.push('Show cheaper options');
+ return{text,products:list.slice(0,3),chips:chips.concat(extraChips||['Is COD available?','Track my order'])};
+}
+function orderReply(num){
+ awaitingOrder=false;
+ const d=k=>{const x=new Date();x.setDate(x.getDate()+k);return x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});};
+ return{text:`Found it. Order #${esc(num)} is on its way.`,order:{num,steps:[['Order confirmed',d(-3),1],['Packed in Jaipur',d(-2),1],['Shipped',d(-1),1],['Out for delivery','',0],['Delivered','',0]],eta:d(2)},chips:['Can I change my address?','Talk to a person']};
+}
+function handoff(){
+ return S.handoff?{text:'I have passed this chat to the Neel Mitti team with everything you told me. They usually reply within 2 hours, 10am to 7pm, right here or on WhatsApp.',chips:['Show bestsellers']}
+  :{text:'You can reach the team through the Contact page at the bottom of the site.'};
+}
+function cartReply(){
+ if(!cart.length)return{text:'Your cart is empty right now. Want a few ideas?',chips:['Show bestsellers','Something for Diwali']};
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ return{text:`You have ${cart.length} item${cart.length>1?'s':''} in your cart:<ul class="plist">${cart.map(p=>`<li>${p.name}, ${fmt(p.price)}</li>`).join('')}</ul>Total: <b>${fmt(total)}</b>${total>=999?' with free shipping.':'.'} In a live store, Checkout opens the store's normal Shopify checkout.`,chips:['Any offers right now?','How long is delivery?']};
+}
+function respond(raw){
+ const t=raw.toLowerCase().replace(/\s+/g,' ').trim(), T=TONES[S.tone];
+ if(awaitingOrder&&/\d{3,}/.test(t))return orderReply(t.match(/\d{3,}/)[0]);
+ if(/^(hi+|hello|hey|namaste|hola)\b/.test(t)&&t.split(' ').length<4)return{text:T.greet,chips:DEFAULT_CHIPS};
+ if(/\b(thank|thanks|thx|ty)\b/.test(t))return{text:T.thanks};
+ if(/\b(human|person|agent|someone|support|whatsapp|call me|talk to)\b/.test(t))return handoff();
+ if(/\b(broken|damaged|chipped|cracked)\b/.test(t))return S.handoff?{text:"I'm sorry it arrived damaged. Every order is insured, so you'll get a free replacement. I've sent this to the team; please reply here with a photo of the item and your order number."}:{text:"I'm sorry it arrived damaged. Please email a photo and your order number from the Contact page and we'll send a free replacement."};
+ if(/\baddress\b/.test(t))return{text:'You can change the delivery address until the parcel is out for delivery. I have flagged your order so the team can update it.',chips:['Talk to a person']};
+ if(/\b(track|tracking|order status|my order|where is my|where's my)\b|#\s?\d{3,}/.test(t)){
+  if(!S.orders)return{text:'Order lookup is switched off in this store. The team can check it for you through the Contact page.'};
+  const m=t.match(/\d{3,}/);if(m)return orderReply(m[0]);
+  awaitingOrder=true;return{text:'Sure. What is your order number? You will find it in your confirmation email, for example #1047.',chips:['#1047']};
+ }
+ if(/\b(return|returns|refund|exchange)\b/.test(t))return{text:'Unused items can be returned within 7 days for a full refund. If anything arrives broken, send a photo within 48 hours and we send a free replacement.',chips:['How long is delivery?','Talk to a person']};
+ if(/\b(cod|cash on delivery|ship|shipping|deliver|delivery|pincode|pin code)\b|how long/.test(t))return{text:'Delivery takes 3 to 5 days in metro cities and up to 7 days elsewhere. Shipping is free above ₹999, and cash on delivery is available on orders up to ₹5,000.',chips:['Any offers right now?','Gift for my mom under ₹1500']};
+ if(/\b(discount|coupon|offer|offers|code|sale|deal)\b/.test(t))return S.discount?{text:'First order? Use code <b>NAMASTE10</b> for 10% off orders above ₹999.',chips:['Show bestsellers','Something for Diwali']}:{text:'No offers are running right now, but shipping is free on orders above ₹999.',chips:['Show bestsellers']};
+ if(/\b(cart|checkout|basket)\b/.test(t))return cartReply();
+ if(/\b(microwave|dishwasher|wash|clean|care)\b/.test(t))return{text:'Blue pottery is made from quartz clay, not regular ceramic. Wash it by hand and keep it out of the microwave and dishwasher. The glaze is food safe.'};
+ if(/^(show )?(me )?more( options)?\??$/.test(t)&&last.all.length>last.offset){const nx=last.all.slice(last.offset,last.offset+3);last.offset+=3;last.shown=nx;return{text:T.more,products:nx,chips:(last.all.length>last.offset?['Show more']:[]).concat(['Is COD available?','Talk to a person'])};}
+ if(/cheaper|less expensive|lower price/.test(t)){
+  const base=last.shown.length?Math.min(...last.shown.map(p=>p.price)):Infinity;
+  const pool=(last.all.length?last.all:P).filter(p=>p.price<base);
+  const list=(pool.length?pool:P.filter(p=>p.price<base)).sort((a,b)=>b.price-a.price);
+  if(!list.length)return{text:`These are already our most affordable picks. Our lowest price is ${fmt(Math.min(...P.map(p=>p.price)))}.`};
+  return productReply(list,T.found(` under ${fmt(base)}`));
+ }
+ if(/bestseller|best seller|popular|trending|recommend/.test(t))return productReply(P.slice().sort((a,b)=>b.rating-a.rating),T.found(' from our bestsellers'));
+ const cs=conceptsOf(t),b=budget(t),cheap=/\b(cheap|cheapest|affordable|lowest)\b/.test(t);
+ if(!cs.length&&b.max==null&&b.min==null&&!cheap)return{text:T.fallback,chips:DEFAULT_CHIPS};
+ const inB=p=>(b.max==null||p.price<=b.max)&&(b.min==null||p.price>=b.min);
+ const score=p=>cs.filter(c=>p.tags.includes(c)).length;
+ let list=P.filter(p=>inB(p)&&(!cs.length||score(p)>0)).sort((x,y)=>score(y)-score(x)||y.rating-x.rating);
+ if(cheap)list.sort((x,y)=>x.price-y.price);
+ const c=ctxText(t,cs,b);
+ if(!list.length){
+  let alt=P.filter(p=>!cs.length||score(p)>0);if(!alt.length)alt=P.slice();
+  const target=b.max!=null?b.max:(b.min||0);alt.sort((x,y)=>Math.abs(x.price-target)-Math.abs(y.price-target));
+  last={all:alt,shown:alt.slice(0,3),offset:3};
+  return{text:T.none(c),products:alt.slice(0,3),chips:['Show bestsellers','Talk to a person']};
+ }
+ return productReply(list,T.found(c));
+}
+
+/* ---------- Chat rendering ---------- */
+const log=$('#log'), chipsEl=$('#chips');
+const msgs=[];let busy=false;
+const pcard=(p,live)=>`<div class="pcard"><div class="pthumb">${art(p.art)}</div><div class="pinfo"><b>${p.name}</b><span>${fmt(p.price)} · ★ ${p.rating}</span>${p.stock<=5?`<em>Only ${p.stock} left</em>`:''}</div><button class="padd" type="button" ${live?`data-add="${p.id}" data-src="chat"`:'tabindex="-1"'}>Add</button></div>`;
+const orderCard=o=>`<div class="ocard"><div class="ohead"><b>Order #${esc(o.num)}</b><span class="opill">In transit</span></div><ol class="steps">${o.steps.map(s=>`<li class="${s[2]?'done':''}"><span>${s[0]}</span><small>${s[1]||'Pending'}</small></li>`).join('')}</ol><p class="oeta">Arrives by <b>${o.eta}</b></p></div>`;
+function msgHTML(m,live){
+ if(m.who==='me')return`<div class="bubble">${esc(m.text)}</div>`;
+ let h=`<div class="bubble">${m.welcome?esc(S.welcome):m.text}`;
+ if(m.products&&!S.cards)h+=`<ul class="plist">${m.products.map(p=>`<li>${p.name}, ${fmt(p.price)}</li>`).join('')}</ul>`;
+ h+='</div>';
+ if(m.products&&S.cards)h+=`<div class="pcards">${m.products.map(p=>pcard(p,live)).join('')}</div>`;
+ if(m.order)h+=orderCard(m.order);
+ return h;
+}
+function addMsg(m){msgs.push(m);const el=document.createElement('div');el.className='msg '+m.who;el.innerHTML=msgHTML(m,true);log.appendChild(el);log.scrollTop=log.scrollHeight;}
+function renderLog(){log.innerHTML=msgs.map(m=>`<div class="msg ${m.who}">${msgHTML(m,true)}</div>`).join('');log.scrollTop=log.scrollHeight;}
+function setChips(list){chipsEl.innerHTML=list.map(c=>`<button class="chip" type="button" data-say="${esc(c)}">${esc(c)}</button>`).join('');}
+function botSay(r){
+ busy=true;const ty=document.createElement('div');ty.className='msg bot';ty.innerHTML='<div class="bubble typing"><i></i><i></i><i></i></div>';log.appendChild(ty);log.scrollTop=log.scrollHeight;
+ setTimeout(()=>{ty.remove();addMsg(Object.assign({who:'bot'},r));setChips(r.chips||DEFAULT_CHIPS);busy=false;},reduced?120:600+Math.min(700,(r.text||'').length*4));
+}
+function send(text){text=(text||'').trim();if(!text||busy)return;addMsg({who:'me',text});botSay(respond(text));}
+$('#w-form').addEventListener('submit',e=>{e.preventDefault();const i=$('#w-input');send(i.value);i.value='';});
+
+/* ---------- Cart ---------- */
+const cart=[];
+function addToCart(id,fromChat,btn){
+ const p=P.find(x=>x.id===id);if(!p)return;cart.push(p);$('#cart-count').textContent=cart.length;
+ const total=cart.reduce((s,x)=>s+x.price,0);
+ if(fromChat){if(!busy)botSay({text:TONES[S.tone].added(p.name,fmt(total),999-total),chips:['View my cart','Any offers right now?','Show bestsellers']});}
+ else if(btn){btn.textContent='Added ✓';setTimeout(()=>btn.textContent='Add to cart',1200);}
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){addToCart(a.dataset.add,a.dataset.src==='chat',a);return;}
+ const c=e.target.closest('[data-say]');if(c){send(c.dataset.say);return;}
+ const j=e.target.closest('[data-jump]');if(j){const s=document.getElementById(j.dataset.jump);if(s)s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});}
+});
+$('#grid').innerHTML=P.slice(0,8).map(p=>`<article class="s-card"><div class="s-img">${art(p.art)}</div><h3>${p.name}</h3><p class="s-price">${fmt(p.price)}<span>★ ${p.rating}</span></p><button class="s-add" type="button" data-add="${p.id}" data-src="grid">Add to cart</button></article>`).join('');
+
+/* Open / close widget */
+const widget=$('#widget'),launcher=$('#launcher');
+$('#w-close').addEventListener('click',()=>{widget.hidden=true;launcher.hidden=false;launcher.focus();});
+launcher.addEventListener('click',()=>{widget.hidden=false;launcher.hidden=true;$('#w-input').focus();});
+
+/* ---------- Owner admin ---------- */
+const DAYS=[34,31,38,36,41,47,52,40,39,44,48,46,55,63];
+function drawChart(){
+ const svg=$('#chart-svg'),tip=$('#tip'),W=560,H=200,L=30,R=12,T=16,Bm=26,max=70,n=DAYS.length;
+ const step=(W-L-R)/(n-1),x=i=>L+i*step,y=v=>T+(H-T-Bm)*(1-v/max);
+ const dates=DAYS.map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(n-1-i));return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});});
+ let g='';
+ [0,20,40,60].forEach(v=>{g+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;});
+ const pts=DAYS.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+ g+=`<path class="area" d="M${x(0)},${y(0)} L${pts.join(' L')} L${x(n-1)},${y(0)} Z"/><path class="line" d="M${pts.join(' L')}"/>`;
+ [[0,'start'],[7,'middle'],[n-1,'end']].forEach(([i,a])=>{g+=`<text class="axis" x="${x(i)}" y="${H-6}" text-anchor="${a}">${dates[i]}</text>`;});
+ g+=`<circle class="end" cx="${x(n-1)}" cy="${y(DAYS[n-1])}" r="4.5"/><text class="endlabel" x="${x(n-1)}" y="${y(DAYS[n-1])+22}" text-anchor="end">${DAYS[n-1]} today</text>`;
+ g+=`<line class="cross" id="cross" y1="${T}" y2="${H-Bm}" visibility="hidden"/><circle class="hdot" id="hdot" r="5" visibility="hidden"/>`;
+ svg.innerHTML=g;
+ const cross=$('#cross'),hdot=$('#hdot');
+ svg.addEventListener('pointermove',e=>{
+  const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width;
+  const i=Math.max(0,Math.min(n-1,Math.round((sx-L)/step)));
+  cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');
+  hdot.setAttribute('cx',x(i));hdot.setAttribute('cy',y(DAYS[i]));hdot.setAttribute('visibility','visible');
+  tip.hidden=false;tip.textContent=`${dates[i]}: ${DAYS[i]} chats`;
+  const px=x(i)/W*r.width,half=tip.offsetWidth/2;tip.style.left=Math.max(half,Math.min(r.width-half,px))+'px';
+ });
+ svg.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hdot.setAttribute('visibility','hidden');tip.hidden=true;});
+}
+drawChart();
+const Q=[['Gift ideas within a budget',284],['How long delivery takes',196],['Where is my order',151],['Is cash on delivery available',117],['Returns and breakage',64]];
+$('#bars').innerHTML=Q.map(([q,v])=>`<li><span>${q}</span><b>${v}</b><span class="bar"><i style="width:${(v/Q[0][1]*100).toFixed(1)}%"></i></span></li>`).join('');
+const R=[['2 min ago','Is the blue vase in stock? Need it before Sunday','Bought · ₹1,450','good'],['14 min ago','Gift for my sister under ₹1000','Bought · ₹1,198','good'],['31 min ago','Do you deliver to Guwahati?','Answered','quiet'],['48 min ago','My plates arrived chipped','Sent to your team','warn'],['1 hr ago','50 diya sets for our office Diwali party','Sent to your team','warn']];
+$('#recent').innerHTML=R.map(r=>`<tr><td class="t">${r[0]}</td><td>${r[1]}</td><td><span class="pill ${r[3]}">${r[2]}</span></td></tr>`).join('');
+
+$('#swatches').innerHTML=Object.entries(ACCENTS).map(([k,[c,l]])=>`<input type="radio" name="accent" id="acc-${k}" value="${k}"><label for="acc-${k}" title="${l}" style="background:${c}"><span class="vh">${l}</span></label>`).join('');
+
+function renderPreview(){
+ const T=TONES[S.tone],d=P.find(p=>p.id==='diya'),c=P.find(p=>p.id==='candle');
+ $('#pv-log').innerHTML=[
+  `<div class="msg bot">${msgHTML({who:'bot',welcome:true})}</div>`,
+  `<div class="msg me">${msgHTML({who:'me',text:'Do you have Diwali gifts?'})}</div>`,
+  `<div class="msg bot">${msgHTML({who:'bot',text:T.found(' for Diwali'),products:[d,c]},false)}</div>`
+ ].join('');
+}
+function apply(){
+ const col=ACCENTS[S.accent][0];
+ [widget,$('#pv'),launcher].forEach(el=>el.style.setProperty('--w',col));
+ launcher.style.background=col;
+ const nm=S.name.trim()||'Saathi';
+ $$('[data-bot-name]').forEach(el=>el.textContent=nm);
+ $$('[data-bot-initial]').forEach(el=>el.textContent=nm.charAt(0).toUpperCase());
+ renderLog();renderPreview();
+}
+const f=$('#settings');
+$('#set-name').value=S.name;$('#set-welcome').value=S.welcome;
+$('#tone-'+S.tone).checked=true;$('#acc-'+S.accent).checked=true;
+['cards','orders','discount','handoff'].forEach(k=>$('#set-'+k).checked=!!S[k]);
+let savedT;
+f.addEventListener('input',()=>{
+ S.name=$('#set-name').value;S.welcome=$('#set-welcome').value||DEFAULTS.welcome;
+ S.tone=(f.querySelector('input[name=tone]:checked')||{}).value||'friendly';
+ S.accent=(f.querySelector('input[name=accent]:checked')||{}).value||'cobalt';
+ ['cards','orders','discount','handoff'].forEach(k=>S[k]=$('#set-'+k).checked);
+ save();apply();
+ const s=$('#saved');s.textContent='Saved. Your store now shows these changes.';clearTimeout(savedT);savedT=setTimeout(()=>s.textContent='Changes go live on your store right away.',2200);
+});
+f.addEventListener('submit',e=>e.preventDefault());
+
+/* ---------- Views (hash: #shopper / #owner) ---------- */
+function show(v){
+ v=v==='owner'?'owner':'shopper';
+ $('#view-shopper').hidden=v!=='shopper';$('#view-owner').hidden=v!=='owner';
+ $$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));
+ if(v==='shopper')log.scrollTop=log.scrollHeight;
+}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.view)location.hash=b.dataset.view;show(b.dataset.view);}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- Opening conversation ---------- */
+msgs.push({who:'bot',welcome:true});
+const firstQ='Gift for my mom under ₹1500';
+msgs.push({who:'me',text:firstQ});
+const r0=respond(firstQ);msgs.push(Object.assign({who:'bot'},r0));
+apply();setChips(r0.chips);
+show(location.hash.slice(1));
+})();
+</script>
+
+<a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Archit's portfolio</a></body></html>

@@ -1,0 +1,396 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AI Shopping Assistant</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+/* Layout: case-study column (max 1160px): hero with live phone demo, then problem, abilities, steps, owner view, tools, call to action */
+:root{
+  --bg:#F4F5F1; --surface:#FFFFFF; --ink:#141A17; --muted:#58635D; --line:#DDE2DB;
+  --accent:#0F5C4C; --accent-soft:#DCEEE5; --hi:#F5EFD3; --hi-ink:#5B4A0E;
+  --good:#1D7448; --good-soft:#E2F3E9; --warn:#8F5600; --warn-soft:#FBEED6;
+  --shadow:0 1px 2px rgba(20,26,23,.06),0 14px 40px rgba(20,26,23,.10);
+  --f-display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1412; --surface:#161E1B; --ink:#E8EEEA; --muted:#9BA8A1; --line:#26312C;
+  --accent:#5CC9A7; --accent-soft:#173129; --hi:#3A3520; --hi-ink:#F1DE9C;
+  --good:#62CC93; --good-soft:#143323; --warn:#F2B661; --warn-soft:#3A2A10;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1412; --surface:#161E1B; --ink:#E8EEEA; --muted:#9BA8A1; --line:#26312C;
+  --accent:#5CC9A7; --accent-soft:#173129; --hi:#3A3520; --hi-ink:#F1DE9C;
+  --good:#62CC93; --good-soft:#143323; --warn:#F2B661; --warn-soft:#3A2A10;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+.label{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+section{padding-block:72px}
+.sec-head{display:flex;flex-direction:column;gap:10px;max-width:680px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,3.8vw,44px)}
+.sec-head p{margin:0;color:var(--muted);font-size:17px}
+
+/* Hero */
+.hero{padding-block:56px 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(38px,5.6vw,68px)}
+.hero h1 mark{background:linear-gradient(180deg,transparent 58%,var(--hi) 58%);color:inherit;padding:0 .08em}
+.lede{margin:0;font-size:19px;color:var(--muted);max-width:56ch}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.4}
+.facts b{display:block;font-family:var(--f-display);font-size:18px;margin-bottom:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 22px;font:600 15px/1 var(--f-body);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn svg{width:16px;height:16px}
+
+/* Phone (shows a real store chat, so it keeps the store's light look) */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{width:100%;max-width:360px;height:700px;border-radius:46px;background:#101513;padding:11px;box-shadow:var(--shadow),inset 0 0 0 2px #2A322E}
+.screen{height:100%;border-radius:36px;overflow:hidden;background:#fff;display:flex;flex-direction:column;color:#18201C;color-scheme:light;font-size:14px}
+.status{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 6px;font-size:12px;font-weight:600}
+.status i{width:90px;height:24px;border-radius:12px;background:#101513;position:absolute;left:50%;transform:translateX(-50%)}
+.store-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 10px;border-bottom:1px solid #E6EAE5}
+.store-bar b{font:400 22px/1 "Young Serif",Georgia,serif}
+.bag{position:relative;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.bag span{min-width:18px;height:18px;border-radius:9px;background:#0F5C4C;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.chat-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0F5C4C;color:#fff}
+.ava{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font:400 17px/1 "Young Serif",Georgia,serif}
+.chat-head b{display:block;font-size:14px;line-height:1.2}
+.chat-head small{font-size:11px;opacity:.85}
+.chat-head small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#6BE29A;margin-right:5px}
+.log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:#F5F7F4}
+.m{display:flex;flex-direction:column;gap:6px;max-width:88%;align-self:flex-start}
+.m.me{align-self:flex-end;align-items:flex-end}
+.bb{padding:8px 12px;border-radius:16px;line-height:1.45}
+.bot .bb{background:#fff;border:1px solid #E3E8E2;border-bottom-left-radius:5px}
+.me .bb{background:#0F5C4C;color:#fff;border-bottom-right-radius:5px}
+.bb ol{margin:6px 0 0;padding-left:18px}
+.cards{display:flex;flex-direction:column;gap:6px;width:100%}
+.pc{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid #E3E8E2;border-radius:12px;padding:6px 8px}
+.pc .th{border-radius:8px;overflow:hidden}
+.pc .th svg{display:block;width:100%;height:auto}
+.pc b{display:block;font-size:13px;line-height:1.25}
+.pc span{font-size:12px;color:#5B6660}
+.pc button{border:0;background:#0F5C4C;color:#fff;border-radius:8px;padding:6px 10px;font:600 12px/1 var(--f-body);cursor:pointer}
+.pc button.done{background:#E2F0E9;color:#0F5C4C}
+.ocard{background:#fff;border:1px solid #E3E8E2;border-radius:12px;padding:10px 12px;width:100%;font-size:13px}
+.ocard ol{list-style:none;margin:8px 0 0;padding:0}
+.ocard li{display:flex;justify-content:space-between;gap:8px;padding:3px 0 3px 18px;position:relative;color:#7A847E}
+.ocard li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;border:2px solid #C8CFC9;background:#fff}
+.ocard li.d{color:#18201C}.ocard li.d::before{background:#0F5C4C;border-color:#0F5C4C}
+.checkout{border:0;background:#18201C;color:#fff;border-radius:10px;padding:9px 12px;font:600 13px/1 var(--f-body);cursor:pointer;align-self:stretch}
+.typing{display:flex;gap:4px;padding:11px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#A7B0AA;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-top:1px solid #E6EAE5;scrollbar-width:none}
+.chip{flex:none;border:1px solid #B9D6CB;background:#fff;color:#0F5C4C;border-radius:999px;padding:6px 11px;font:500 12px/1.2 var(--f-body);cursor:pointer;white-space:nowrap}
+.inp{display:flex;gap:6px;padding:8px 10px 16px;background:#fff}
+.inp input{flex:1;min-width:0;border:1px solid #DDE3DC;border-radius:999px;padding:9px 13px;font:400 14px/1.2 var(--f-body);color:#18201C;background:#fff}
+.inp button{border:0;border-radius:999px;background:#0F5C4C;color:#fff;width:40px;display:grid;place-items:center;cursor:pointer}
+.phone-note{margin:0;font-size:13px;color:var(--muted);text-align:center;max-width:340px}
+
+/* Problem */
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prob{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.prob h3{font-size:21px}
+.prob p{margin:0;color:var(--muted);font-size:15px}
+.prob .q{font-family:"Young Serif",Georgia,serif;font-size:17px;color:var(--ink);background:var(--hi);border-radius:12px;padding:10px 12px;margin-top:4px}
+
+/* Abilities */
+.abil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ab{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.ab h3{font-size:22px;margin-bottom:6px}
+.ab p{margin:0;color:var(--muted);font-size:15px}
+.mini{background:#F5F7F4;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#18201C;color-scheme:light}
+.mini .m{max-width:94%}
+.mini .bb{padding:7px 10px}
+
+/* Steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 16px/1 var(--f-display)}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:38px;width:10px;height:10px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);opacity:.6}
+.steps h3{font-size:19px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+
+/* Owner */
+.owner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+.owner ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.owner li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:16px}
+.owner li svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.dash{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;min-width:0}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dash-top b{font-family:var(--f-display);font-size:18px}
+.tag{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.tile span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.tile b{display:block;font-size:clamp(19px,2.2vw,24px);font-variant-numeric:tabular-nums;margin-top:2px}
+.tile small{color:var(--good);font-size:12px}
+.bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.bars h4{margin:0 0 2px;font-size:14px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14px}
+.bars li b{font-variant-numeric:tabular-nums}
+.bars .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.recent{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.recent div{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.pill{flex:none;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* Tools */
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tool{border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.tool b{font-size:17px}
+.tool span{color:var(--muted);font-size:15px}
+
+/* CTA */
+.cta{background:var(--accent);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{font-size:clamp(28px,3.4vw,40px);color:#fff}
+.cta p{margin:10px 0 0;color:#D3EDE3;font-size:17px}
+.cta ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.cta li::before{content:"✓";margin-right:10px;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cta{background:#14382F}}
+:root[data-theme="dark"] .cta{background:#14382F}
+.foot{padding-block:28px 48px;color:var(--muted);font-size:14px}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .probs{grid-template-columns:minmax(0,1fr)}
+  .abil{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li::after{display:none}
+  .owner,.cta{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:52px}
+}
+@media (max-width:560px){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .ab{grid-template-columns:minmax(0,1fr)}
+  .steps,.tools{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .cta{padding:28px 22px}
+  .phone{height:640px;border-radius:40px}
+  .screen{border-radius:30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="label">Portfolio project · AI for Shopify stores</p>
+    <h1>An AI assistant that <mark>answers shoppers and sells</mark>, day and night</h1>
+    <p class="lede">I built a chat assistant for Shopify stores. It talks to shoppers like a well-trained store employee: it suggests the right products, answers delivery and return questions, tracks orders and passes tricky chats to the owner.</p>
+    <ul class="facts">
+      <li><b>Knows the store</b>Uses the store's real products, prices and policies</li>
+      <li><b>Sells, not just chats</b>Shows products with an Add to cart button</li>
+      <li><b>Owner stays in control</b>Complaints and big orders go to a person</li>
+    </ul>
+    <div class="btns"><button class="btn" id="replay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Play the conversation</button><button class="btn ghost" id="try">Ask your own question</button></div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone"><div class="screen">
+      <div class="status" style="position:relative"><span>9:41</span><i></i><span>5G ▮▮▮</span></div>
+      <div class="store-bar"><b>mehwa</b><span class="bag">Cart <span id="bag">0</span></span></div>
+      <div class="chat-head"><span class="ava">m</span><div><b>Mehwa Skin Advisor</b><small>Online now</small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="inp" id="inp"><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your message</label><input id="q" autocomplete="off" placeholder="Type a question…"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+    </div></div>
+    <p class="phone-note">Live demo on a sample skincare store. Replies here come from a built-in script; the real version uses Claude AI and the store's live data.</p>
+  </div>
+</div></header>
+
+<main>
+<section style="padding-top:32px"><div class="wrap">
+  <div class="sec-head"><p class="label">The problem</p><h2>Most online shoppers leave when nobody answers their question</h2><p>Small Shopify brands lose sales in the gap between "I'm interested" and "I'm sure". This assistant fills that gap.</p></div>
+  <div class="probs">
+    <div class="prob"><h3>Shoppers don't know what to pick</h3><p>With ten similar products, people are unsure which one suits them, so they leave to "think about it".</p><span class="q">"Which serum is right for oily skin?"</span></div>
+    <div class="prob"><h3>Owners answer the same things daily</h3><p>Delivery time, cash on delivery and order status questions fill up WhatsApp and email every day.</p><span class="q">"Where is my order?"</span></div>
+    <div class="prob"><h3>Late-night shoppers get no help</h3><p>Many people shop after 10pm, when no one is around to reply. By morning, they have bought elsewhere.</p><span class="q">"Can I get it before Sunday?"</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><p class="label">What it does</p><h2>Four jobs it handles for the store</h2></div>
+  <div class="abil">
+    <div class="ab"><div><h3>Recommends products</h3><p>Asks about skin type, concern and budget, then suggests a routine with clear steps.</p></div><div class="mini"><div class="m me"><div class="bb">Dark spots, budget ₹1500</div></div><div class="m bot"><div class="bb">Try Vitamin C Glow Serum (₹799) in the morning with SPF 50 (₹599). Total ₹1,398.</div></div></div></div>
+    <div class="ab"><div><h3>Answers store questions</h3><p>Delivery dates, cash on delivery, returns and how to use each product.</p></div><div class="mini"><div class="m me"><div class="bb">COD in Jaipur?</div></div><div class="m bot"><div class="bb">Yes! Cash on delivery works in Jaipur. Orders arrive in 3 to 5 days.</div></div></div></div>
+    <div class="ab"><div><h3>Tracks orders</h3><p>Shoppers type their order number and see where the parcel is, without emailing the team.</p></div><div class="mini"><div class="m me"><div class="bb">Track #2231</div></div><div class="m bot"><div class="bb">Order #2231 has shipped. It will arrive by Friday.</div></div></div></div>
+    <div class="ab"><div><h3>Hands over to a person</h3><p>Complaints, damaged items and bulk orders go straight to the owner, with the whole chat attached.</p></div><div class="mini"><div class="m me"><div class="bb">My bottle arrived broken</div></div><div class="m bot"><div class="bb">So sorry! I've sent this to the team. You'll get a free replacement.</div></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><p class="label">How it works</p><h2>From question to cart in four steps</h2></div>
+  <ol class="steps">
+    <li><h3>Shopper asks</h3><p>They tap the chat bubble on any page of the store and type in their own words.</p></li>
+    <li><h3>It looks things up</h3><p>The assistant checks the store's products, prices, stock, policies and the shopper's order.</p></li>
+    <li><h3>AI writes the reply</h3><p>Claude AI writes a short, friendly answer and picks the products that fit.</p></li>
+    <li><h3>Shopper buys</h3><p>They add products to the cart from the chat, or the chat goes to the owner if needed.</p></li>
+  </ol>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap owner">
+  <div class="sec-head" style="margin:0"><p class="label">For the store owner</p><h2>See what customers ask and what the assistant sells</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Set the assistant's name, tone and colors from the Shopify admin</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Read every conversation and see which ones led to a sale</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Spot the questions that come up most, and fix them on the website</span></li>
+    </ul></div>
+  <div class="dash">
+    <div class="dash-top"><b>Assistant report · October</b><span class="tag">Sample numbers</span></div>
+    <div class="tiles"><div class="tile"><span>Conversations</span><b>1,142</b><small>▲ 18% vs September</small></div><div class="tile"><span>Sales from chats</span><b>₹1,86,400</b><small>▲ 24% vs September</small></div><div class="tile"><span>Answered without staff</span><b>92%</b><small>91 sent to team</small></div></div>
+    <div><h4 style="margin:0 0 10px;font-size:14px">Top questions</h4><ul class="bars"></ul></div>
+    <div class="recent" id="recent"></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><p class="label">What it's built with</p><h2>Built on tools that work with every Shopify store</h2></div>
+  <div class="tools">
+    <div class="tool"><b>Shopify app</b><span>The store owner installs it from their admin, like any other app.</span></div>
+    <div class="tool"><b>Theme app extension</b><span>Adds the chat bubble to the store's theme. No code changes needed.</span></div>
+    <div class="tool"><b>Claude AI</b><span>The AI model that understands questions and writes the replies.</span></div>
+    <div class="tool"><b>Shopify APIs</b><span>Let the assistant read live products, stock and order status.</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta"><div><h2>Want an assistant like this on your store?</h2><p>I set it up on your Shopify store and train it on your products, policies and brand voice.</p></div>
+  <ul><li>Works with your current theme</li><li>Trained on your catalog and FAQs</li><li>You see every chat and every sale</li></ul></div>
+</div></section>
+</main>
+<footer class="wrap foot">Portfolio project. "Mehwa" is a fictional brand made for this demo.</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let uid=0;
+
+/* Catalog of the sample store */
+const P=[
+ {id:'salicylic',name:'Salicylic Acid 2% Face Wash',price:399,kind:'pump',tile:'#EFE8DC',c:{body:'#DAE9E3',dark:'#98B6AA',cap:'#0F5C4C'},tags:['acne','oily','pores','cleanser'],use:'Use the face wash morning and night'},
+ {id:'niacinamide',name:'10% Niacinamide Serum',price:649,kind:'dropper',tile:'#ECE7F6',c:{body:'#F4F3EF',dark:'#BCC1BA',cap:'#26332D'},tags:['acne','oily','pores','spots','serum'],use:'then 3 drops of niacinamide serum'},
+ {id:'vitc',name:'Vitamin C Glow Serum',price:799,kind:'dropper',tile:'#F8E3D8',c:{body:'#DE9446',dark:'#91521B',cap:'#C9A55E'},tags:['dull','spots','serum'],use:'Use the vitamin C serum every morning'},
+ {id:'sunscreen',name:'Invisible Sunscreen SPF 50',price:599,kind:'tube',tile:'#DDEFE6',c:{body:'#D4EADF',dark:'#8DB8A4',cap:'#FFFFFF'},tags:['sunscreen','spots','dull','oily','dry','sensitive','acne'],use:'and finish with sunscreen'},
+ {id:'cleanser',name:'Rice Water Gentle Cleanser',price:449,kind:'pump',tile:'#DDEAF5',c:{body:'#FFFFFF',dark:'#CDD5D0',cap:'#26332D'},tags:['dry','sensitive','dull','cleanser'],use:'Wash with the gentle cleanser'},
+ {id:'moisturiser',name:'Saffron Glow Moisturiser',price:899,kind:'jar',tile:'#F5EFD3',c:{body:'#F6E3BE',dark:'#C7A067',cap:'#D3A445'},tags:['dry','dull','moisturiser'],use:'then the saffron moisturiser'},
+ {id:'barrier',name:'Ceramide Barrier Cream',price:749,kind:'jar',tile:'#E3EBDD',c:{body:'#E4ECF4',dark:'#A3B4C6',cap:'#FFFFFF'},tags:['dry','sensitive','moisturiser'],use:'then the ceramide cream at night'}
+];
+const byId=id=>P.find(p=>p.id===id);
+function shade(h,a){const n=parseInt(h.slice(1),16),c=v=>Math.max(0,Math.min(255,v));return'#'+((1<<24)+(c((n>>16)+a)<<16)+(c((n>>8&255)+a)<<8)+c((n&255)+a)).toString(16).slice(1);}
+function thumb(p){
+ const id='t'+(uid++),c=p.c,B=`url(#${id}b)`,C=`url(#${id}c)`;
+ let s=`<svg viewBox="0 0 300 360" aria-hidden="true"><defs><linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="${c.dark}"/><stop offset=".2" stop-color="${c.body}"/><stop offset=".6" stop-color="${c.body}"/><stop offset="1" stop-color="${c.dark}"/></linearGradient><linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="${shade(c.cap,-42)}"/><stop offset=".3" stop-color="${shade(c.cap,34)}"/><stop offset="1" stop-color="${shade(c.cap,-48)}"/></linearGradient></defs><rect width="300" height="360" fill="${p.tile}"/>`;
+ const lab=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff"/><rect x="${x+12}" y="${y+h*.3}" width="${w-24}" height="6" rx="3" fill="#18201C" opacity=".7"/><rect x="${x+18}" y="${y+h*.5}" width="${w-36}" height="4" rx="2" fill="#18201C" opacity=".35"/>`;
+ if(p.kind==='dropper')s+=`<rect x="134" y="38" width="32" height="68" rx="16" fill="${C}"/><rect x="122" y="100" width="56" height="42" rx="5" fill="${C}"/><path d="M106 178q0-26 26-26h36q26 0 26 26v122q0 20-20 20h-48q-20 0-20-20z" fill="${B}"/>${lab(116,192,68,108)}`;
+ if(p.kind==='pump')s+=`<rect x="121" y="60" width="60" height="18" rx="5" fill="${C}"/><rect x="172" y="64" width="46" height="9" rx="4" fill="${C}"/><rect x="144" y="76" width="12" height="32" fill="${C}"/><rect x="124" y="104" width="52" height="32" rx="5" fill="${C}"/><path d="M98 162q0-28 28-28h48q28 0 28 28v138q0 20-20 20h-64q-20 0-20-20z" fill="${B}"/>${lab(114,182,72,112)}`;
+ if(p.kind==='jar')s+=`<rect x="78" y="200" width="144" height="122" rx="24" fill="${B}"/><rect x="72" y="150" width="156" height="58" rx="14" fill="${C}"/>${lab(102,222,96,90)}`;
+ if(p.kind==='tube')s+=`<rect x="94" y="44" width="112" height="18" rx="3" fill="${shade(c.body,-22)}"/><path d="M95 60h110l-15 214q-1 8-9 8h-62q-8 0-9-8z" fill="${B}"/><rect x="112" y="278" width="76" height="44" rx="8" fill="${C}"/><rect x="124" y="150" width="52" height="8" rx="4" fill="#18201C" opacity=".7"/><rect x="132" y="168" width="36" height="5" rx="2.5" fill="#18201C" opacity=".35"/>`;
+ return s+'</svg>';
+}
+
+/* Simulated assistant (the real one uses Claude AI) */
+const CON={oily:/\b(oily|oil|greasy|shiny)\b/,dry:/\b(dry|flaky|tight)\b/,sensitive:/\b(sensitive|red|redness|itch|irritat\w*)\b/,acne:/\b(acne|pimple|pimples|breakout|breakouts|zits?)\b/,pores:/\b(pores?|blackheads?)\b/,dull:/\b(dull|dullness|glow|bright|brighter|radiant)\b/,spots:/\b(dark spots?|spots?|marks?|pigmentation|tan|tanning)\b/};
+const ROUTINE={acne:['salicylic','niacinamide','sunscreen'],oily:['salicylic','niacinamide','sunscreen'],pores:['salicylic','niacinamide','sunscreen'],spots:['vitc','niacinamide','sunscreen'],dull:['cleanser','vitc','sunscreen'],dry:['cleanser','moisturiser','sunscreen'],sensitive:['cleanser','barrier','sunscreen']};
+const LABEL={oily:'oily',dry:'dry',sensitive:'sensitive',acne:'acne-prone',pores:'open pores',dull:'dull',spots:'dark spots'};
+const DEF_CHIPS=['Something for dark spots','Sunscreen with no white cast','Track my order','Talk to a person'];
+let lastShown=[],awaitingOrder=false;const cart=[];
+function budget(t){const m=t.match(/(?:under|below|budget(?: is| of)?|within|upto|up to|max|less than|₹|rs\.?|inr)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?)\s*(k)?/);if(!m)return null;let v=parseFloat(m[1].replace(/,/g,''));if(m[2])v*=1000;return v>=100?v:null;}
+function recommend(t){
+ const cs=Object.keys(CON).filter(k=>CON[k].test(t));const b=budget(t);
+ if(!cs.length&&!b)return null;
+ const order=[];(cs.length?cs:['dull']).forEach(k=>ROUTINE[k].forEach(id=>{if(!order.includes(id))order.push(id);}));
+ const pick=[];let total=0;
+ for(const id of order){const p=byId(id);if(pick.length>=3)break;if(b&&total+p.price>b)continue;pick.push(p);total+=p.price;}
+ if(!pick.length){const cheap=P.slice().sort((a,b)=>a.price-b.price)[0];return{text:`Our lowest-priced product is ${cheap.name} at ${fmt(cheap.price)}. Want to see it?`,products:[cheap]};}
+ lastShown=pick;
+ const desc=cs.length?cs.map(k=>LABEL[k]).join(', '):'your';
+ const steps=pick.map((p,i)=>i===0?p.use:p.use.replace(/^Use /,'then ').replace(/^Wash /,'then wash ')).join(', ');
+ return{text:`Got it: ${desc} skin${b?`, under ${fmt(b)}`:''}. ${pick.length===1?'Start with this':'Start with these '+pick.length}: ${steps.charAt(0).toUpperCase()+steps.slice(1)}. Total ${fmt(total)}.`,products:pick,chips:[pick.length===1?'Add it to cart':pick.length===2?'Add both to cart':'Add all to cart','Is COD available in Indore?','Can I use vitamin C with niacinamide?']};
+}
+function respond(raw){
+ const t=raw.toLowerCase().replace(/\s+/g,' ').trim();
+ if(awaitingOrder&&/\d{3,}/.test(t))return track(t.match(/\d{3,}/)[0]);
+ if(/^(hi+|hello|hey|namaste)\b/.test(t)&&t.split(' ').length<4)return{text:'Hello! Tell me about your skin type or what is bothering you, and I will suggest a simple routine.'};
+ if(/\b(thanks|thank you|thx)\b/.test(t))return{text:'Happy to help! I am here if you need anything else.'};
+ if(/\badd\b.*\b(cart|bag)\b|\badd (both|them|these|all|it)\b/.test(t)){
+  if(!lastShown.length)return{text:'Tell me what you are looking for first, and I will suggest something to add.'};
+  lastShown.forEach(p=>cart.push(p));$('#bag').textContent=cart.length;
+  const tot=cart.reduce((s,p)=>s+p.price,0);
+  const r={text:`Done! I added ${lastShown.length===1?lastShown[0].name:lastShown.length+' items'} to your cart. Your total is ${fmt(tot)}${tot>=499?', and shipping is free':''}.`,checkout:true,chips:['Any discount code?','How long is delivery?']};
+  lastShown=[];return r;
+ }
+ if(/\b(human|person|agent|someone|support|call)\b|talk to/.test(t))return{text:'Sure. I have sent this chat to the Mehwa team. They reply within 2 hours between 10am and 7pm, right here or on WhatsApp.'};
+ if(/\b(broken|damaged|leak\w*|cracked)\b/.test(t))return{text:'I am really sorry about that. I have sent this to the team with your chat. Reply with a photo and your order number, and you will get a free replacement.'};
+ if(/\b(track|tracking|where is my|order status)\b|#\s?\d{3,}/.test(t)){const m=t.match(/\d{3,}/);if(m)return track(m[0]);awaitingOrder=true;return{text:'Of course. What is your order number? It is in your confirmation SMS or email.',chips:['#2231']};}
+ if(/\b(cod|cash on delivery|deliver|delivery|shipping|how long|pincode)\b/.test(t)){const city=(raw.match(/\b(?:in|to)\s+([A-Z][a-zA-Z]+)/)||[])[1];return{text:`Yes. Cash on delivery works${city?' in '+esc(city):' across India'}, and orders arrive in 3 to 5 days. Shipping is free above ₹499.`,chips:['Add both to cart','Track my order']};}
+ if(/\b(return|refund|exchange)\b/.test(t))return{text:'If a product does not suit your skin, you can return it within 7 days, even if opened. The refund reaches you in 5 to 7 days.'};
+ if(/\b(discount|coupon|code|offer|sale)\b/.test(t))return{text:'Use code FIRST15 for 15% off your first order. I can apply it at checkout for you.'};
+ if(/vitamin c.*niacinamide|niacinamide.*vitamin c|together|layer|mix/.test(t))return{text:'Yes, you can use both. The easiest way: vitamin C in the morning, niacinamide at night. Always finish your morning routine with sunscreen.'};
+ if(/\b(pregnan\w*|breastfeed\w*)\b/.test(t))return{text:'Our niacinamide, vitamin C and sunscreen are gentle, but please check with your doctor before starting new skincare during pregnancy.'};
+ if(/\b(sunscreen|spf|white cast|sun)\b/.test(t)){const s=byId('sunscreen');lastShown=[s];return{text:'Our Invisible Sunscreen SPF 50 is a clear gel, so it leaves no white cast on any skin tone and works under makeup.',products:[s],chips:['Add it to cart','Is COD available?']};}
+ const r=recommend(t);if(r)return r;
+ return{text:'I can help you pick products for your skin, check delivery or track an order. Try one of these:',chips:DEF_CHIPS};
+}
+function track(n){awaitingOrder=false;const d=k=>{const x=new Date();x.setDate(x.getDate()+k);return x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});};
+ return{text:`Found it! Order #${esc(n)} is on its way.`,order:{n,steps:[['Confirmed',d(-2),1],['Shipped',d(-1),1],['Out for delivery','',0],['Delivered',d(2),0]]},chips:['Can I change my address?','Talk to a person']};}
+
+/* Rendering */
+const log=$('#log'),chips=$('#chips');let busy=false,playing=0;
+function html(m){
+ if(m.who==='me')return`<div class="bb">${esc(m.text)}</div>`;
+ let h=`<div class="bb">${m.text}</div>`;
+ if(m.products)h+=`<div class="cards">${m.products.map(p=>`<div class="pc"><div class="th">${thumb(p)}</div><div><b>${p.name}</b><span>${fmt(p.price)} · ★ 4.8</span></div><button type="button" data-say="Add ${m.products.length>1?'both':'it'} to cart">Add</button></div>`).join('')}</div>`;
+ if(m.order)h+=`<div class="ocard"><b>Order #${esc(m.order.n)}</b><ol>${m.order.steps.map(s=>`<li class="${s[2]?'d':''}"><span>${s[0]}</span><span>${s[1]||''}</span></li>`).join('')}</ol></div>`;
+ if(m.checkout)h+=`<button class="checkout" type="button" data-checkout>Go to checkout</button>`;
+ return h;
+}
+function add(m){const el=document.createElement('div');el.className='m '+m.who;el.innerHTML=html(m);log.appendChild(el);log.scrollTop=log.scrollHeight;return el;}
+function setChips(l){chips.innerHTML=(l||DEF_CHIPS).map(c=>`<button class="chip" type="button" data-say="${esc(c)}">${esc(c)}</button>`).join('');}
+function botReply(r,delay,done){
+ const ty=document.createElement('div');ty.className='m bot';ty.innerHTML='<div class="bb typing"><i></i><i></i><i></i></div>';log.appendChild(ty);log.scrollTop=log.scrollHeight;
+ setTimeout(()=>{ty.remove();add(Object.assign({who:'bot'},r));setChips(r.chips);if(done)done();},reduced?100:delay);
+}
+function send(text){text=(text||'').trim();if(!text||busy)return;playing++;busy=true;add({who:'me',text});const r=respond(text);botReply(r,700+Math.min(800,r.text.length*5),()=>{busy=false;});}
+const WELCOME={who:'bot',text:"Hi! I'm Mehwa's skin advisor. Tell me about your skin and I'll suggest what to use."};
+const SCRIPT=['I have oily skin and keep getting pimples. Budget ₹1200','Is COD available in Indore?','Add both to cart'];
+function reset(){log.innerHTML='';cart.length=0;$('#bag').textContent='0';lastShown=[];awaitingOrder=false;}
+function staticConversation(){reset();add(WELCOME);SCRIPT.forEach(q=>{add({who:'me',text:q});add(Object.assign({who:'bot'},respond(q)));});setChips(DEF_CHIPS);log.scrollTop=0;}
+function play(){
+ const run=++playing;reset();busy=true;add(WELCOME);setChips([]);let i=0;
+ const step=()=>{if(run!==playing)return;if(i>=SCRIPT.length){busy=false;setChips(DEF_CHIPS);return;}
+  const q=SCRIPT[i++];setTimeout(()=>{if(run!==playing)return;add({who:'me',text:q});const r=respond(q);botReply(r,reduced?100:1300,()=>{if(run===playing)setTimeout(step,reduced?100:1600);});},reduced?100:900);};
+ step();
+}
+$('#inp').addEventListener('submit',e=>{e.preventDefault();const q=$('#q');if(busy&&playing){playing++;busy=false;}send(q.value);q.value='';});
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-say]');if(c){if(busy){playing++;busy=false;log.querySelectorAll('.typing').forEach(x=>x.parentNode.remove());}send(c.dataset.say);return;}
+ if(e.target.closest('[data-checkout]')){add({who:'bot',text:'In a live store, this opens the normal Shopify checkout with UPI, cards and cash on delivery.'});}
+});
+$('#replay').addEventListener('click',()=>{play();$('.phone').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});
+$('#try').addEventListener('click',()=>{const q=$('#q');q.focus({preventScroll:true});$('.phone').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});q.placeholder='e.g. dry skin under ₹1500';});
+
+/* Owner report */
+const Q=[['Which product suits my skin',284],['How long does delivery take',196],['Where is my order',151],['Is cash on delivery available',117]];
+$('.bars').insertAdjacentHTML('beforeend',Q.map(([q,v])=>`<li><span>${q}</span><b>${v}</b><span class="bar"><i style="width:${(v/Q[0][1]*100).toFixed(1)}%"></i></span></li>`).join(''));
+$('#recent').innerHTML=[['Oily skin routine under ₹1200','Bought · ₹1,048','good'],['Sunscreen for dark skin, no white cast','Bought · ₹599','good'],['Bottle arrived leaking','Sent to team','warn']].map(r=>`<div><span>${r[0]}</span><span class="pill ${r[2]}">${r[1]}</span></div>`).join('');
+
+staticConversation();
+})();
+</script>
+
+<a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Archit's portfolio</a></body></html>

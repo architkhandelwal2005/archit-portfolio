@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sports federation sample · Archit Khandelwal</title>
+<meta name="description" content="A sample WordPress site for a made-up sports federation: event entries, a contact list, exports and renewal emails.">
+<meta name="theme-color" content="#0B0C10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F2C46D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%2316120a'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../../assets/case.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All work</a>
+  <a class="logo" href="../../index.html"><i>AK</i>Archit Khandelwal</a>
+  <a class="btn pri" href="../../index.html#contact">Build one for me</a>
+</div></header>
+
+<main>
+  <section class="hero" style="padding-bottom:40px"><div class="in">
+    <span class="eyebrow">Sample project · Website · WordPress</span>
+    <h1>Event entries that <em class="s">update the member list.</em></h1>
+    <p class="lead">I made this sample to show how entries, member records and emails can work together on a WordPress site. The federation and its athletes are made up.</p>
+    <div class="chips"><span>Sample, not client work</span><span>Entry form and contact list</span><span>Renewal emails</span></div>
+    <div class="ctas"><a class="btn pri" href="#how">See how it works</a><a class="btn ghost" href="#fault">See the repair</a></div>
+  </div></section>
+  <div class="in">
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Home page · sample site</span></div>
+      <img src="img/home.jpg" alt="Home page where each barbell fills with plates as places are taken" width="1600" height="1250">
+    </div>
+    <p class="cap">Each bar loads up as athletes enter, so anyone can see how full a meet is.</p>
+    <div class="facts">
+      <div class="fact"><b>48</b><span>made-up entries in the sample</span></div>
+      <div class="fact"><b>40</b><span>made-up athletes on the contact list</span></div>
+      <div class="fact"><b>5 of 5</b><span>last places filled when 11 people entered at once</span></div>
+      <div class="fact"><b>0</b><span>emails sent by the repair</span></div>
+    </div>
+  </div>
+
+  <section id="how" style="padding-top:96px"><div class="in">
+    <div class="sec-head"><span class="eyebrow">How it works</span><h2>One form does <em class="s">the office work</em></h2></div>
+    <div class="story">
+      <div><small>Entry</small><p>An athlete picks a meet and fills in one form. The entry is saved and a contact is created or updated. Tags for the event, state and division are added, and a thank-you email follows.</p></div>
+      <div><small>Office</small><p>Staff can filter entries by event, state and division, then download the result for Excel.</p></div>
+      <div><small>Renewal</small><p>Membership lasts 12 months. A reminder goes out 30 days before it ends and another in the last week. The button in the email opens a renewal page that already knows the member.</p></div>
+    </div>
+  </div></section>
+  <section id="fault" style="padding-top:0"><div class="in">
+    <div class="sec-head"><span class="eyebrow">A planted fault</span><h2>Finding out why <em class="s">records went missing</em></h2><p>I put this fault in on purpose, to show how a problem like this is found and repaired.</p></div>
+    <div class="story">
+      <div><small>Before</small><p>After 30 entries, the Division question was deleted from the form and added again. It looked the same to athletes, but inside the form it had a new number. 18 entries read as having no division.</p></div>
+      <div><small>The repair</small><p>The original entries still held every answer. After a backup, I pointed the contact list at the new question and kept the old one as a second choice. Then all 48 entries were read again.</p></div>
+      <div><small>After</small><p>No blanks and no missing tags. All 48 original entries match the backup exactly.</p></div>
+    </div>
+    <div class="gallery" style="margin-top:18px">
+      <button type="button" class="g w6" style="grid-column:span 12;aspect-ratio:auto" data-full="img/before.jpg" data-cap="Feed check page before the repair: 10 contacts with no division tag and 18 blank entries"><img src="img/before.jpg" alt="Feed check page before the repair: 10 contacts with no division tag and 18 blank entries" width="1560" height="540" loading="lazy"></button>
+      <button type="button" class="g w6" style="grid-column:span 12;aspect-ratio:auto" data-full="img/after.jpg" data-cap="Feed check page after the repair: the form and the contact list match"><img src="img/after.jpg" alt="Feed check page after the repair: the form and the contact list match" width="1560" height="413" loading="lazy"></button>
+    </div>
+  </div></section>
+  <section style="padding-top:0"><div class="in">
+    <div class="sec-head"><span class="eyebrow">Testing</span><h2>What I <em class="s">checked</em></h2></div>
+    <div class="feats">
+      <div class="feat"><h3>Many people at once</h3><p>With 5 places left, 11 people entered at the same moment. Exactly 5 got in and the event closed at 24.</p></div>
+      <div class="feat"><h3>No double entries</h3><p>The same athlete cannot enter a meet twice, even with different capital letters in the email.</p></div>
+      <div class="feat"><h3>Shared emails</h3><p>Two people using one email, such as a brother and sister, stay separate.</p></div>
+      <div class="feat"><h3>Reminders</h3><p>Running the reminders twice sent each one only once.</p></div>
+      <div class="feat"><h3>A real broken link</h3><p>The first renewal emails had a button that opened "Page not found". I found the cause and fixed it. The link now works once and refuses a changed address.</p></div>
+      <div class="feat"><h3>A real phone fault</h3><p>On phones, the list of meets was pushed against the left edge of the screen. I fixed the spacing rule.</p></div>
+    </div>
+  </div></section>
+  <section style="padding-top:0"><div class="in">
+    <div class="sec-head"><span class="eyebrow">On a phone</span><h2>The entry form <em class="s">on a small screen</em></h2></div>
+    <div class="frame" style="max-width:390px;margin-inline:auto"><img src="img/phone.jpg" alt="Event page and entry form on a phone" width="780" height="2970" loading="lazy"></div>
+  </div></section>
+  <section style="padding-top:0"><div class="in">
+    <div class="sec-head"><span class="eyebrow">Limits</span><h2>What this sample <em class="s">does not do</em></h2><p>It takes no payments and athletes do not log in. The form and contact list are a small custom plugin. I started the reminders by hand for the test. It has run only on a test computer with WordPress 7.2, and no email has been sent to a real inbox.</p></div>
+  </div></section>
+  <section style="padding-top:0"><div class="in">
+    <div class="cta"><div><h2>Forms and records <em class="s">not matching?</em></h2><p>Tell me what you use now and where entries go missing.</p></div><a class="btn pri" href="../../index.html#contact">Talk to me</a></div>
+    <a class="next" href="../recruitment-page/index.html"><span><small>Next sample</small><b>Recruitment page redesign</b></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></section>
+</main>
+<footer><div class="in"><span>© 2026 Archit Khandelwal</span><a href="../../index.html">Back to portfolio</a></div></footer>
+<script src="../../assets/case.js"></script>
+</body>
+</html>

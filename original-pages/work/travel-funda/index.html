@@ -1,0 +1,332 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Travel Funda Website</title>
+  <meta name="description" content="Travelfunda plans customised holidays abroad for families, couples and friends from all over India. Hand-planned itineraries and bookings, 1000+ trips since 2014." />
+  <meta property="og:title" content="Travelfunda · The Itinerary Designers" />
+  <meta property="og:description" content="Customised international itineraries for travellers across India. 1000+ trips since 2014." />
+  <meta property="og:image" content="assets/photos/machu-picchu.jpg" />
+  <meta name="theme-color" content="#071a33" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TravelAgency","name":"Travelfunda","alternateName":"Travel Funda","slogan":"The Itinerary Designers","url":"https://www.travelfunda.co.in/","logo":"https://www.travelfunda.co.in/images/logos/logo-full-2024.png","email":"info@travelfunda.co.in","foundingDate":"2014","areaServed":"IN","address":{"@type":"PostalAddress","streetAddress":"205, The Mark, 2nd floor, 20-A Old Palasia","addressLocality":"Indore","postalCode":"452018","addressRegion":"Madhya Pradesh","addressCountry":"IN"},"sameAs":["https://www.instagram.com/travelfunda/","https://www.facebook.com/thetraveldock/"],"description":"Customised international itineraries and bookings for travellers across India, hand-planned since 2014."}
+  </script>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__path" viewBox="0 0 400 120">
+        <path id="flightPath" d="M10 100 C 120 -20, 280 -20, 390 90" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6" />
+        <g id="loaderPlane"><path d="M-9 -3 L9 0 L-9 3 L-6 0 Z" fill="#5cc3f2" /></g>
+      </svg>
+      <img class="loader__mark" src="assets/mark.png" alt="" />
+      <div class="loader__brand">Travelfunda</div>
+      <div class="loader__meta"><span>INDIA</span><span class="loader__pct" id="loaderPct">0%</span><span>WORLD</span></div>
+    </div>
+  </div>
+
+  <!-- ============ CURSOR + PROGRESS ============ -->
+  <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Travelfunda home">
+      <img class="logo__img" src="assets/mark.png" alt="" />
+      <span class="logo__text">Travelfunda<small>The Itinerary Designers</small></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#destinations">Destinations</a>
+      <a href="#how">How we plan</a>
+      <a href="#itinerary">Sample trip</a>
+      <a href="#reviews">Stories</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact" class="btn btn--sm btn--gold magnetic">Start my itinerary</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO / GLOBE ============ -->
+    <section class="hero" id="hero">
+      <div class="stars" id="stars"></div>
+      <div class="hero__globe" id="globe" data-cursor="Drag"></div>
+      <div class="hero__fallback" id="globeFallback"></div>
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--light reveal-hero"><span class="dot-live"></span> Est. 2014 · Travellers from all over India · 1000+ trips</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">The</span> <span class="word">world,</span></span>
+          <span class="line"><span class="word"><em>planned</em></span> <span class="word">around</span></span>
+          <span class="line"><span class="word">you.</span></span>
+        </h1>
+        <p class="hero__sub reveal-hero">Customised international itineraries, hand-planned since 2014 — for families, couples and friends from every corner of India, headed anywhere in the world.</p>
+        <div class="hero__ctas reveal-hero">
+          <a href="#contact" class="btn btn--gold magnetic">Start my itinerary <span class="btn__arrow">→</span></a>
+          <button class="btn btn--ghost magnetic" id="spinBtn">Take a world tour ✈</button>
+        </div>
+        <div class="hero__from reveal-hero">
+          <label class="from" for="originSel">
+            <span class="from__lbl">Flying from</span>
+            <span class="from__code flap" id="originCode">BOM</span>
+            <select id="originSel" aria-label="Your departure city"></select>
+          </label>
+          <span class="from__note">Pick your city — the globe redraws your routes.</span>
+        </div>
+        <div class="hero__chips reveal-hero" id="heroChips" aria-label="Fly to a destination"></div>
+      </div>
+      <div class="hero__hint reveal-hero"><span class="mouse"></span> Drag the globe · tap any dot</div>
+      <div class="hero__tourbar" id="tourBar" hidden>
+        <span class="tour__label">World tour</span>
+        <span class="tour__now" id="tourNow">—</span>
+        <button class="tour__stop" id="tourStop">Stop</button>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="wrap about__grid">
+        <div class="about__text">
+          <p class="eyebrow">An entry from the desk</p>
+          <h2 class="h2" id="aboutTitle"></h2>
+          <div id="aboutParas"></div>
+          <p class="about__sign">— the Travelfunda desk</p>
+        </div>
+        <div class="about__wall" id="polaroids" aria-label="Photos from our travellers' trips"></div>
+      </div>
+      <p class="wrap about__hint">Pinned up from recent trips · drag them around</p>
+    </section>
+
+    <!-- ============ HOW WE PLAN (pinned horizontal) ============ -->
+    <section class="how" id="how">
+      <div class="how__pin" id="howPin">
+        <div class="how__head">
+          <p class="eyebrow">The process · five steps</p>
+          <h2 class="h2">How we plan<br /><em>a trip.</em></h2>
+          <p class="section-note" style="margin-top:18px">Five steps, from the first note to the day you leave — over phone, WhatsApp and email, wherever you are in India.</p>
+          <div class="how__track-line"><span class="how__plane" id="howPlane">✈</span></div>
+        </div>
+        <div class="how__rail" id="howRail"></div>
+      </div>
+    </section>
+
+    <!-- ============ DESTINATIONS ============ -->
+    <section class="dest" id="destinations">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Where we've taken people</p>
+            <h2 class="h2 split">A few favourites. <em>We plan for wherever you're going.</em></h2>
+          </div>
+          <div class="filters" id="filters" role="tablist"></div>
+        </div>
+        <div class="dest__grid" id="destGrid"></div>
+
+        <div class="finder" id="finder">
+          <div class="finder__head">
+            <div>
+              <p class="eyebrow">And everywhere else</p>
+              <h3 class="h3">Can't see your place? <em>We plan the whole map.</em></h3>
+            </div>
+            <p class="section-note">Search the countries our travellers fly to. Not listed? Ask anyway — if it's on a map, we can plan it.</p>
+          </div>
+          <div class="finder__bar">
+            <label class="finder__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg><input id="finderQ" placeholder="Search a country or city…" aria-label="Search destinations" /></label>
+            <div class="finder__tabs" id="finderTabs" role="tablist"></div>
+          </div>
+          <div class="finder__chips" id="finderChips"></div>
+          <p class="finder__note" id="finderNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT'S INSIDE ============ -->
+    <section class="inside" id="inside">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--light">Pasted into the itinerary</p>
+            <h2 class="h2 h2--light">What's inside <em>your itinerary.</em></h2>
+          </div>
+          <p class="section-note section-note--light">The notes, bookings and small decisions that make a trip feel held together before you even leave home.</p>
+        </div>
+        <div class="inside__grid" id="insideGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ TRIP MATCHER ============ -->
+    <section class="matcher" id="matcher">
+      <div class="wrap matcher__wrap">
+        <div class="matcher__intro">
+          <p class="eyebrow eyebrow--light">Trip Matcher</p>
+          <h2 class="h2 h2--light">Not sure where?<br /><em>Answer four questions.</em></h2>
+          <p class="muted-light">We'll match you with destinations that fit your people, your month and your mood — then print your boarding pass from your city.</p>
+          <div class="matcher__progress"><span id="mqBar"></span></div>
+          <p class="matcher__step" id="mqStep">Question 1 of 4</p>
+        </div>
+        <div class="matcher__stage" id="mqStage"></div>
+      </div>
+    </section>
+
+    <!-- ============ SAMPLE ITINERARY ============ -->
+    <section class="itin" id="itinerary">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">From the booking desk</p>
+            <h2 class="h2 split">Take a sample <em>itinerary with you.</em></h2>
+          </div>
+          <p class="section-note">Every traveller gets a private, live travel docket — a little website with day-wise folders. Here's a real one.</p>
+        </div>
+        <div class="itin__grid">
+          <div class="pass pass--itin tilt" id="itinPass"></div>
+          <div class="itin__days">
+            <div class="route" id="route"></div>
+            <div class="itin__tabs" id="itinTabs" role="tablist"></div>
+            <div class="itin__panel" id="itinPanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NUMBERS ============ -->
+    <section class="numbers">
+      <div class="wrap numbers__grid" id="numbers"></div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="reviews" id="reviews">
+      <div class="wrap">
+        <p class="eyebrow">The travellers' register</p>
+        <div id="reviewFeature"></div>
+        <p class="reviews__stats" id="reviewStats"></p>
+      </div>
+      <div class="rrows" id="reviewRows"></div>
+      <div class="wrap reviews__cta">
+        <a class="btn btn--dark magnetic" id="reviewWrite">Travelled with us? Sign the register ✍</a>
+        <span class="reviews__note">A few honest sentences — we don't edit them.</span>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq__grid">
+        <div>
+          <p class="eyebrow">Frequently asked · five notes</p>
+          <h2 class="h2">Things people <em>have asked us.</em></h2>
+          <p class="section-note" style="margin-top:18px">If your question isn't here, the answer is probably "yes — just write to us." Or ask Funda, our trip assistant.</p>
+          <button class="btn btn--line" id="faqAsk" style="margin-top:24px">Ask Funda ✈</button>
+        </div>
+        <div class="faq__list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT — BOARDING PASS FORM ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__bg"></div>
+      <div class="wrap contact__wrap">
+        <div class="contact__intro">
+          <p class="eyebrow eyebrow--light">Private enquiry</p>
+          <h2 class="h2 h2--light">Fill your pass.<br /><em>We'll write the trip.</em></h2>
+          <p class="muted-light">One of us reads every enquiry personally and usually writes back within two business days. Wherever you are in India, we plan over phone, WhatsApp and email.</p>
+          <ul class="contact__list" id="contactList"></ul>
+        </div>
+        <form class="bp" id="tripForm" novalidate>
+          <div class="bp__main">
+            <div class="bp__top"><span class="bp__brand"><img src="assets/mark.png" alt="" /> Travelfunda · Boarding pass</span><span class="bp__no">No. <span id="ticketNo">TF-0000</span></span></div>
+            <div class="bp__route">
+              <label class="bp__end"><span class="lbl">From</span><span class="bp__code flap" id="bpFrom">BOM</span><select id="fFrom" aria-label="Flying from"></select></label>
+              <div class="bp__fly" aria-hidden="true"><span></span><i>✈</i></div>
+              <label class="bp__end bp__end--to"><span class="lbl">To</span><span class="bp__code flap" id="bpTo">???</span><input id="fTo" list="fToList" placeholder="Anywhere…" aria-label="Where to" autocomplete="off" /><datalist id="fToList"></datalist></label>
+            </div>
+            <div class="field"><input id="fName" name="name" required placeholder=" " autocomplete="name" /><label for="fName">Passenger name *</label></div>
+            <div class="field-row">
+              <div class="field"><input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" /><label for="fEmail">Email</label></div>
+              <div class="field"><input id="fPhone" name="phone" placeholder=" " inputmode="tel" autocomplete="tel" /><label for="fPhone">WhatsApp no. (with code) *</label></div>
+            </div>
+            <div class="field-row field-row--3">
+              <div class="field field--select"><select id="fMonth" name="month"></select><label for="fMonth" class="label--fixed">When</label></div>
+              <div class="field field--select"><select id="fDur" name="duration"><option>4–7 days</option><option>1–3 days</option><option>1–2 weeks</option><option>2–4 weeks</option><option>A month or more</option></select><label for="fDur" class="label--fixed">How long</label></div>
+              <div class="field field--select"><select id="fPax" name="pax"><option>Couple</option><option>Family</option><option>Friends</option><option>Solo</option><option>Group</option></select><label for="fPax" class="label--fixed">Who's going</label></div>
+            </div>
+            <fieldset class="feel">
+              <legend>What kind of trip feels most like you?</legend>
+              <div class="feel__chips" id="feelChips"></div>
+            </fieldset>
+            <div class="field"><textarea id="fMsg" name="msg" rows="3" placeholder=" "></textarea><label for="fMsg">Your note — pace, must-sees, food, the occasion…</label></div>
+          </div>
+          <div class="bp__stub">
+            <span class="lbl">Stub · keep this</span>
+            <span class="bp__code bp__code--sm" id="bpStub">BOM → ???</span>
+            <div class="bp__meta"><span><b class="lbl">Gate</b>TF14</span><span><b class="lbl">Seat</b><i id="bpSeat">23A</i></span><span><b class="lbl">Class</b>Custom</span></div>
+            <span class="barcode" aria-hidden="true"></span>
+            <button class="btn btn--gold btn--block magnetic" type="submit" id="formBtn"><span>Send to the desk</span> <span class="btn__plane">✈</span></button>
+            <p class="form__msg" id="formMsg" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a href="#top" class="logo logo--light"><img class="logo__img" src="assets/mark.png" alt="" /><span class="logo__text">Travelfunda<small>The Itinerary Designers</small></span></a>
+        <p class="footer__tag">Issued to the curious. Customised international itineraries for travellers across India, hand-planned since 2014.</p>
+      </div>
+      <div class="footer__col" id="footerContact"></div>
+      <div class="footer__col" id="footerLinks"></div>
+    </div>
+    <div class="wrap footer__base"><span>© <span id="year"></span> Travelfunda. All rights reserved.</span><span>Designed &amp; built by Archit · Some destination photos: Unsplash</span></div>
+  </footer>
+
+  <!-- toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ============ DESTINATION DRAWER ============ -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__scrim" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button class="drawer__close" data-close aria-label="Close">×</button>
+      <div class="drawer__media" id="drawerMedia"><img id="drawerImg" alt="" /></div>
+      <div class="drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- ============ CHATBOT ============ -->
+  <div class="chat" id="chat">
+    <div class="chat__nudge" id="chatNudge">Where do you want to go? <b>Ask me ✈</b></div>
+    <button class="chat__fab magnetic" id="chatFab" aria-label="Open trip assistant" aria-expanded="false">
+      <span class="chat__fab-ring"></span>
+      <svg class="chat__fab-icon" viewBox="0 0 24 24"><path d="M2 13l20-8-6 15-4-5-5 3 1-5z" /></svg>
+      <svg class="chat__fab-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <section class="chat__panel" id="chatPanel" aria-label="Funda trip assistant" aria-hidden="true">
+      <header class="chat__head">
+        <div class="chat__avatar"><img src="assets/mark.png" alt="" /></div>
+        <div><b>Funda</b><span><i class="dot-live"></i> Travelfunda's trip assistant</span></div>
+        <button class="chat__reset" id="chatReset" title="New chat" aria-label="New chat">↺</button>
+      </header>
+      <div class="chat__log" id="chatLog" aria-live="polite"></div>
+      <div class="chat__chips" id="chatChips"></div>
+      <form class="chat__form" id="chatForm">
+        <input id="chatInput" autocomplete="off" placeholder="Ask about any destination…" aria-label="Message" maxlength="600" />
+        <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 12l18-8-7 18-3-7z" /></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.33.0/dist/globe.gl.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+
+<a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Archit's portfolio</a></body></html>

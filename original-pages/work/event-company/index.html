@@ -1,0 +1,679 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Concept Verse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The Concept Verse is a creative team from Indore crafting bespoke experiences for clubs, corporates, communities and institutions: storytelling with music, quizotainment, auctions, movie and book reviews and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one evening told in acts. A night-navy stage lit by gold, with ivory interludes. Left-weighted editorial grid. */
+:root{
+  --night:#060C22; --navy:#0B1C4A; --navy-hi:#16296B;
+  --gold:#C9A35E; --champagne:#EBD8A9; --bronze:#94692F;
+  --ivory:#F5EFE3; --ivory-2:#EAE1CF; --ink:#0A1435;
+  --mist:#A6AFCD; --mist-2:#555E80;
+  --ok:#86C9A3; --rose:#E59A94;
+  --line-d:rgba(235,216,169,.17); --line-l:rgba(10,20,53,.14);
+  --glass:rgba(255,255,255,.045);
+  --gold-grad:linear-gradient(115deg,#F3E2B3 0%,#C9A35E 38%,#98692E 62%,#E9CF93 100%);
+  --gold-grad-d:linear-gradient(115deg,#B9894A 0%,#8A5E25 45%,#B98D4D 70%,#7E5520 100%);
+  --f-display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
+  --f-body:'Jost','Futura','Century Gothic','Avenir Next',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--ivory);font:300 1.0625rem/1.65 var(--f-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--night)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:96;opacity:.055;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit}
+[hidden]{display:none!important}
+.lb button.lp,.lb button.ln2{margin-top:-26px}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:3px;border-radius:4px}
+::selection{background:var(--gold);color:var(--ink)}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{position:relative;padding-block:clamp(84px,11vw,150px);scroll-margin-top:70px}
+.kicker{display:inline-flex;align-items:center;gap:14px;font:500 .74rem/1 var(--f-body);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:38px;height:1px;background:currentColor}
+.h2{font:400 clamp(2.35rem,5.3vw,4.5rem)/1.04 var(--f-display);letter-spacing:-.015em;text-wrap:balance;margin-top:22px}
+.g,.h2 em{font-style:italic;background:var(--gold-grad);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite;padding-right:.04em}
+@keyframes shimmer{to{background-position:220% center}}
+.lead{font-size:clamp(1.05rem,1.35vw,1.2rem);color:var(--mist);max-width:56ch;margin-top:24px}
+.ivory{background:var(--ivory);color:var(--ink)}
+.ivory .lead{color:var(--mist-2)}
+.ivory .kicker{color:var(--bronze)}
+.ivory .h2 em,.ivory .g{background-image:var(--gold-grad-d)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 30px;border-radius:999px;font:500 .92rem/1 var(--f-body);letter-spacing:.08em;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .3s,background .3s;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex-shrink:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold-grad);background-size:160% auto;color:var(--ink);box-shadow:0 16px 40px -16px rgba(201,163,94,.75)}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-130%);transition:transform .9s}
+.btn-gold:hover::after{transform:translateX(130%)}
+.btn-ghost{border:1px solid var(--line-d);color:var(--ivory)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(201,163,94,.08)}
+.rv.play{animation:rise 1s cubic-bezier(.2,.75,.2,1) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+
+/* HEADER */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid transparent;transition:background .5s,border-color .5s}
+.hdr.solid{background:rgba(6,12,34,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line-d)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:82px}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold-grad);transform-origin:left;transform:scaleX(var(--p,0))}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg,.brand img{width:44px;height:auto}
+.f-logo{width:210px;height:auto}
+.wm{display:flex;flex-direction:column;line-height:1;gap:4px}
+.wm small{font:500 .56rem/1 var(--f-body);letter-spacing:.42em;color:var(--champagne)}
+.wm b{font:500 .98rem/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--ivory)}
+.wm b i{font-style:normal;color:var(--gold)}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a:not(.btn){font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);position:relative;transition:color .3s}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .4s}
+.nav a:not(.btn):hover{color:var(--champagne)}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{padding:13px 22px;font-size:.82rem}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line-d);border-radius:50%;place-items:center}
+.burger svg{width:20px;height:20px}
+.menu{position:fixed;inset:0;z-index:80;background:var(--night);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:max(90px,env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px))}
+.menu a{font:italic 400 clamp(2rem,9vw,3rem)/1.3 var(--f-display);color:var(--ivory)}
+.menu a:hover{color:var(--champagne)}
+.menu .x{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:max(20px,env(safe-area-inset-right,0px));width:46px;height:46px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center}
+.menu .x svg{width:20px;height:20px}
+.menu p{margin-top:28px;color:var(--mist);font-size:.95rem;letter-spacing:.06em}
+
+/* HERO */
+.hero{padding-block:clamp(30px,5vw,70px) clamp(70px,8vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 60% at 76% 42%,rgba(201,163,94,.16),transparent 70%),radial-gradient(60% 70% at 0% 100%,rgba(22,41,107,.7),transparent 70%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,4vw,60px);align-items:center}
+.hero-copy{min-width:0}
+.hero h1{font:400 clamp(3.1rem,7.7vw,7.1rem)/.98 var(--f-display);letter-spacing:-.025em;margin-top:28px}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:inline-block;animation:up 1.2s cubic-bezier(.2,.85,.2,1) var(--d,.2s) both}
+@keyframes up{from{transform:translateY(108%)}}
+.hero-sub{font-size:clamp(1.05rem,1.4vw,1.22rem);color:var(--mist);max-width:50ch;margin-top:30px;animation:rise 1s .9s both}
+.pillars{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:34px;padding-block:15px;border-block:1px solid var(--line-d);font:500 .72rem/1 var(--f-body);letter-spacing:.3em;color:var(--champagne);max-width:620px;animation:rise 1s 1.05s both}
+.pillars i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;animation:rise 1s 1.2s both}
+.emblem{position:relative;justify-self:center;width:100%;max-width:500px}
+.emblem svg{width:100%;height:auto;overflow:visible;display:block}
+.ring{transform-box:fill-box;transform-origin:center;animation:spin 80s linear infinite}
+.ring.r2{animation-duration:120s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cpath{stroke-dasharray:560;animation:draw 1.8s .15s cubic-bezier(.65,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:560}}
+.orb{animation:fade 1.2s 1.2s both}
+@keyframes fade{from{opacity:0}}
+#sph{filter:drop-shadow(0 0 14px rgba(243,226,179,.75))}
+.lockup{text-align:center;margin-top:6px;animation:fade 1.2s 1.5s both}
+.lockup .the{display:flex;align-items:center;justify-content:center;gap:14px;font:500 .7rem/1 var(--f-body);letter-spacing:.5em;color:var(--champagne)}
+.lockup .the::before,.lockup .the::after{content:"";width:54px;height:1px;background:var(--line-d)}
+.lockup .cv{display:block;font:400 clamp(1.4rem,2.4vw,2rem)/1.2 var(--f-body);letter-spacing:.22em;text-transform:uppercase;margin-top:10px}
+.lockup .cv b{font-weight:400;color:var(--gold)}
+.lockup .tri{display:block;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--mist);margin-top:10px}
+.hero-foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(50px,6vw,80px);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);flex-wrap:wrap}
+.cue{display:flex;align-items:center;gap:14px}
+.cue span{position:relative;width:1px;height:46px;background:var(--line-d);overflow:hidden}
+.cue span::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{to{top:100%}}
+
+/* MARQUEE */
+.marq{overflow:hidden;border-block:1px solid var(--line-d);padding-block:28px;background:var(--night)}
+.marq-track{display:flex;align-items:center;width:max-content;animation:marq 48s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq span{font:italic 400 clamp(1.7rem,3.3vw,2.9rem)/1.1 var(--f-display);padding-inline:30px;white-space:nowrap;color:var(--ivory)}
+.marq span:nth-of-type(even){color:transparent;-webkit-text-stroke:1px var(--champagne)}
+.marq i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ENGAGE */
+.engage{background:radial-gradient(80% 70% at 0% 0%,var(--navy-hi),var(--navy) 55%,var(--night) 100%)}
+.engage-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(40px,7vw,100px);align-items:center}
+.engage-grid>div{min-width:0}
+.turns{margin-top:46px;border-top:1px solid var(--line-d)}
+.turn{display:grid;grid-template-columns:1fr 54px 1.3fr;align-items:center;padding-block:20px;border-bottom:1px solid var(--line-d)}
+.from{position:relative;justify-self:start;font:400 clamp(1.2rem,2.1vw,1.7rem)/1.2 var(--f-display);color:var(--mist)}
+.from::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:1.5px;background:var(--gold);transform-origin:left}
+.turn svg{width:24px;color:var(--gold)}
+.to{font:italic 400 clamp(1.35rem,2.4vw,2rem)/1.2 var(--f-display);color:var(--champagne)}
+.turns.play .from::after{animation:strike .8s cubic-bezier(.6,0,.2,1) calc(var(--i)*.28s + .2s) both}
+.turns.play .to{animation:toIn .9s ease calc(var(--i)*.28s + .6s) both}
+@keyframes strike{from{transform:scaleX(0)}}
+@keyframes toIn{from{opacity:0;transform:translateX(-16px)}}
+.phone{position:relative;max-width:330px;margin-inline:auto;padding:11px;border-radius:38px;background:linear-gradient(150deg,#2B3F80,#0A1536 60%,#1A2B63);box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px var(--line-d)}
+.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;background:var(--night)}
+.snd{position:absolute;right:24px;bottom:24px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(6,12,34,.7);backdrop-filter:blur(8px);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-d)}
+.snd svg{width:16px;height:16px}
+.phone-cap{text-align:center;margin-top:20px;font:italic 400 1.1rem/1.4 var(--f-display);color:var(--champagne)}
+
+/* REPERTOIRE */
+.rep-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);margin-top:64px;align-items:start}
+.rep-list{border-top:1px solid var(--line-l);min-width:0}
+.rep-item{border-bottom:1px solid var(--line-l)}
+.rep-btn{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;padding:22px 0;text-align:left;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.rep-btn .nm{font:400 clamp(1.45rem,2.5vw,2.15rem)/1.15 var(--f-display);color:var(--ink);transition:color .3s}
+.rep-btn .hk{font-size:.95rem;color:var(--mist-2)}
+.rep-btn .pl{grid-row:1/3;grid-column:2;width:42px;height:42px;border:1px solid var(--line-l);border-radius:50%;display:grid;place-items:center;transition:transform .45s,background .3s,color .3s;color:var(--ink)}
+.rep-btn .pl svg{width:16px;height:16px}
+.rep-btn:hover .nm{color:var(--bronze)}
+.rep-item.on .rep-btn{padding-left:20px}
+.rep-item.on .nm{font-style:italic;color:var(--bronze)}
+.rep-item.on .pl{background:var(--ink);color:var(--champagne);transform:rotate(45deg);border-color:var(--ink)}
+.detail{display:none}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 104px);background:var(--night);color:var(--ivory);border-radius:4px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(10,20,53,.6)}
+.vis{position:relative;aspect-ratio:4/3;max-width:100%;overflow:hidden;background:radial-gradient(circle at 50% 46%,rgba(201,163,94,.28),transparent 58%),var(--navy)}
+.vis img,.vis video{width:100%;height:100%;object-fit:cover}
+.art{position:absolute;inset:0;display:grid;place-items:center}
+.art::before{content:"";position:absolute;width:62%;aspect-ratio:1;border:1px dashed var(--line-d);border-radius:50%;animation:spin 50s linear infinite}
+.art::after{content:"";position:absolute;width:44%;aspect-ratio:1;border:1px solid rgba(201,163,94,.3);border-radius:50%}
+.art svg{width:26%;fill:none;stroke:var(--champagne);stroke-width:.75;stroke-linecap:round;stroke-linejoin:round;position:relative;filter:drop-shadow(0 0 18px rgba(201,163,94,.45))}
+.vis-tag{position:absolute;left:18px;bottom:16px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--champagne);background:rgba(6,12,34,.6);backdrop-filter:blur(6px);padding:8px 12px;border-radius:999px}
+.sbody{padding:30px 32px 34px}
+.sbody h3{font:400 2rem/1.15 var(--f-display)}
+.sbody .hk{font:italic 400 1.15rem/1.4 var(--f-display);color:var(--champagne);margin-top:6px}
+.sbody p{color:var(--mist);margin-top:16px;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line-d);border-radius:999px;color:var(--champagne)}
+.ask{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.ask svg{width:15px;height:15px;transition:transform .3s}
+.ask:hover svg{transform:translateX(4px)}
+.stage.swap .vis>*{animation:zoomIn .9s cubic-bezier(.2,.8,.2,1) both}
+.stage.swap .sbody>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.stage.swap .sbody>*:nth-child(2){animation-delay:.05s}.stage.swap .sbody>*:nth-child(3){animation-delay:.1s}.stage.swap .sbody>*:nth-child(n+4){animation-delay:.15s}
+@keyframes zoomIn{from{opacity:0;transform:scale(1.08)}}
+.also{margin-top:40px;color:var(--mist-2);font-size:.98rem}
+.also b{font-weight:500;color:var(--ink)}
+
+/* PROCESS */
+.proc{background:linear-gradient(var(--night),#081233)}
+.proc-head{max-width:860px}
+.proc-head>div{min-width:0}
+.proc-img{position:relative}
+.proc-img img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:3px}
+.proc-img::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--line-d);border-radius:3px;z-index:-1}
+.proc-img figcaption{margin-top:14px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:84px;padding-top:44px}
+.steps::before,.fill{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-d)}
+.fill{background:var(--gold-grad);transform-origin:left;transform:scaleX(var(--p,1))}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-49px;left:0;width:10px;height:10px;border-radius:50%;background:var(--night);border:1px solid var(--gold)}
+.step .n{font:italic 400 3.4rem/1 var(--f-display);color:transparent;-webkit-text-stroke:1px var(--gold)}
+.step h3{font:400 1.6rem/1.2 var(--f-display);margin:16px 0 10px}
+.step p{color:var(--mist);font-size:1rem}
+.promise{margin-top:70px;font:italic 400 clamp(1.4rem,2.6vw,2.2rem)/1.35 var(--f-display);color:var(--champagne);max-width:30ch;text-wrap:balance}
+
+/* TEAM */
+.f-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(44px,7vw,110px);align-items:center}
+.f-grid>div{min-width:0}
+.f-photo{position:relative;isolation:isolate}
+.f-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% center;border-radius:3px}
+.f-photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--bronze);border-radius:3px;z-index:-1}
+.f-photo .sig{position:absolute;left:-18px;bottom:34px;background:var(--ink);color:var(--champagne);padding:14px 20px;font:italic 400 1.15rem/1.2 var(--f-display);border-radius:2px;box-shadow:0 20px 40px -20px rgba(10,20,53,.6)}
+.roles{font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze);margin-top:18px}
+.f-txt p{color:var(--mist-2);margin-top:20px;max-width:60ch}
+.f-txt p strong{font-weight:500;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.stat{border-top:1px solid var(--bronze);padding-top:16px}
+.stat b{display:block;font:400 clamp(2rem,3.2vw,2.9rem)/1 var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:.85rem;line-height:1.4;color:var(--mist-2);margin-top:8px}
+.worlds-wrap{margin-top:clamp(80px,9vw,120px)}
+.worlds{--x:50%;position:relative;height:360px;border-radius:4px;overflow:hidden;margin-top:26px;user-select:none;touch-action:pan-y}
+.world{position:absolute;inset:0;padding:clamp(22px,4vw,54px);display:flex;flex-direction:column;justify-content:center}
+.world>div{max-width:40%}
+.w-ca{background:radial-gradient(70% 90% at 0% 50%,var(--navy-hi),var(--navy));color:var(--ivory);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.w-show{background:var(--gold-grad);color:var(--ink);align-items:flex-end;text-align:right;clip-path:inset(0 0 0 var(--x))}
+.world small{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.world h3{font:400 clamp(1.5rem,3.2vw,2.7rem)/1.1 var(--f-display);margin:12px 0 14px}
+.w-show h3{font-style:italic}
+.world p{font-size:clamp(.88rem,1.2vw,1.02rem);line-height:1.55}
+.w-ca p{color:var(--mist)}
+.handle{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:var(--ivory);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--ivory);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.knob svg{width:24px;height:24px}
+.worlds input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.worlds:has(input:focus-visible) .knob{outline:2px solid var(--gold);outline-offset:4px}
+.worlds-cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;align-items:baseline}
+.worlds-cap p{font:400 clamp(1.3rem,2.4vw,2rem)/1.3 var(--f-display)}
+.worlds-cap span{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist-2)}
+
+/* GALLERY */
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.gal-ctrl{display:flex;gap:10px}
+.gal-ctrl button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line-d);display:grid;place-items:center;transition:border-color .3s,background .3s}
+.gal-ctrl button:hover{border-color:var(--gold);background:rgba(201,163,94,.1)}
+.gal-ctrl svg{width:20px;height:20px}
+.film{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:56px;padding-bottom:22px;padding-left:max(20px,calc((100% - 1200px)/2));padding-right:max(20px,env(safe-area-inset-right,0px));scroll-padding-left:max(20px,calc((100% - 1200px)/2));scrollbar-width:thin;scrollbar-color:var(--gold) transparent;cursor:grab}
+.film.drag{cursor:grabbing;scroll-snap-type:none}
+.film figure{flex:0 0 auto;scroll-snap-align:start;cursor:zoom-in}
+.film .ph{height:clamp(280px,40vw,470px);overflow:hidden;border-radius:3px}
+.film img{height:100%;width:auto;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.film figure:hover img{transform:scale(1.05)}
+.film figcaption{margin-top:14px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.film figcaption b{font-weight:500;color:var(--champagne)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,7,20,.95);display:grid;place-items:center;padding:max(60px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(60px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-height:84vh;max-width:min(92vw,1300px);border-radius:3px;animation:zoomIn .5s both}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid var(--line-d);display:grid;place-items:center;background:rgba(6,12,34,.6)}
+.lb button svg{width:20px;height:20px}
+.lb .lx{top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+.lb .lp{left:max(16px,env(safe-area-inset-left,0px));top:50%}
+.lb .ln2{right:max(16px,env(safe-area-inset-right,0px));top:50%}
+.lb p{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne)}
+
+/* CONTACT */
+.contact{background:var(--night);overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 85% 40%,rgba(201,163,94,.14),transparent 70%)}
+.c-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:center}
+.c-grid>div{min-width:0}
+.big{font:400 clamp(2.8rem,6.6vw,6rem)/1 var(--f-display);letter-spacing:-.02em;text-wrap:balance;margin-top:24px}
+.c-list{border-top:1px solid var(--line-d)}
+.c-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding-block:22px;border-bottom:1px solid var(--line-d)}
+.c-row small{display:block;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mist)}
+.c-row .v{font:400 clamp(1.15rem,2vw,1.5rem)/1.3 var(--f-display);user-select:all;word-break:break-word}
+.c-row .act{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--line-d);border-radius:999px;color:var(--champagne);transition:all .3s;white-space:nowrap}
+.c-row .act:hover{border-color:var(--gold);background:rgba(201,163,94,.1)}
+footer{background:#040817;padding-block:56px 34px;color:var(--mist);font-size:.9rem;position:relative}
+.f-row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.f-tag{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne)}
+.copy{margin-top:34px;padding-top:24px;border-top:1px solid var(--line-d);font-size:.8rem;text-align:center}
+.wa{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--gold-grad);color:var(--ink);box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transition:transform .3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:28px;height:28px;fill:currentColor}
+.wa::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--gold);animation:pulse 2.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+
+/* RESPONSIVE */
+@media (max-width:1040px){
+  .nav{display:none}.burger{display:grid}
+  .hero-grid,.engage-grid,.rep-head,.f-grid,.c-grid{grid-template-columns:1fr}
+  .emblem{max-width:380px;grid-row:1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:60px}
+  .steps::before,.fill{display:none}
+  .step::before{display:none}
+  .stage{position:relative;top:auto}
+  .f-photo{max-width:480px}
+}
+@media (max-width:860px){
+  .rep-grid{grid-template-columns:1fr}
+  .stage{display:none}
+  .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+  .rep-item.on .detail{grid-template-rows:1fr}
+  .detail>div{overflow:hidden}
+  .detail .vis{border-radius:3px;margin-bottom:18px}
+  .detail .inner{padding-bottom:28px}
+  .detail p{color:var(--mist-2);font-size:1rem}
+  .detail .chips span{color:var(--ink);border-color:var(--line-l)}
+  .detail .ask{color:var(--bronze);border-color:var(--bronze)}
+}
+@media (max-width:600px){
+  body{font-size:1rem}
+  .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .emblem{max-width:300px}
+  .pillars{font-size:.62rem;letter-spacing:.2em;gap:8px 12px}
+  .ctas .btn{flex:1 1 100%}
+  .hero-foot{display:none}
+  .turn{grid-template-columns:1fr 34px 1.2fr}
+  .steps{grid-template-columns:1fr;row-gap:44px}
+  .worlds{height:440px}
+  .world>div{max-width:46%}
+  .world h3{font-size:1.35rem}
+  .world p{font-size:.84rem}
+  .f-photo .sig{left:10px}
+  .f-photo::before{inset:14px -10px -14px 14px}
+  .hero .kicker{font-size:.6rem;letter-spacing:.2em;gap:10px}
+  .hero .kicker::before{width:22px}
+  .c-row{grid-template-columns:1fr}
+  .c-row .act{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="The Concept Verse, back to top">
+      <img src="assets/logo-mark.png" alt="" width="44" height="44">
+      <span class="wm"><small>THE</small><b>Concept <i>V</i>erse</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#repertoire">Experiences</a>
+      <a href="#approach">Our approach</a>
+      <a href="#team">The team</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact" class="btn btn-gold">Enquire now</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <button class="x" id="menuX" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a href="#repertoire">Our experiences</a>
+  <a href="#approach">Our approach</a>
+  <a href="#team">The team</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Enquire now</a>
+  <p>+91 89823 01588 · theconceptverse@gmail.com</p>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker">A creative team from Indore</span>
+      <h1><span class="ln"><span style="--d:.25s">Where <em class="g">Ideas</em></span></span><span class="ln"><span style="--d:.42s">Become</span></span><span class="ln"><span style="--d:.58s"><em class="g">Experiences</em></span></span></h1>
+      <p class="hero-sub">Quizzes that play like shows, stories told to live music, auctions, leagues, film and book reviews, and conversations. We do a handful of experiences, and each one is written from scratch for the people in your room.</p>
+      <div class="pillars"><span>CONVERSATIONS</span><i></i><span>DISCOVERY</span><i></i><span>STORYTELLING</span><i></i><span>GROWTH</span></div>
+      <div class="ctas">
+        <a href="#repertoire" class="btn btn-gold">Explore our experiences <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="emblem">
+      <svg viewBox="0 0 400 400" role="img" aria-label="The Concept Verse emblem: a C with a golden orbit">
+        <defs>
+          <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E2B3"/><stop offset=".5" stop-color="#C9A35E"/><stop offset="1" stop-color="#98692E"/></linearGradient>
+          <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CDBF9F"/></linearGradient>
+          <radialGradient id="gS" cx=".35" cy=".33" r=".8"><stop offset="0" stop-color="#FFF6DA"/><stop offset=".45" stop-color="#E3C380"/><stop offset="1" stop-color="#8F622A"/></radialGradient>
+        </defs>
+        <circle class="ring" cx="200" cy="200" r="192" fill="none" stroke="#EBD8A9" stroke-opacity=".22" stroke-dasharray="1.5 9"/>
+        <circle class="ring r2" cx="200" cy="200" r="164" fill="none" stroke="#EBD8A9" stroke-opacity=".1"/>
+        <g transform="rotate(-14 200 212)"><g id="oBack" class="orb"><path d="M22 212A178 44 0 0 1 378 212" fill="none" stroke="url(#gG)" stroke-opacity=".35" stroke-width="2"/></g></g>
+        <path class="cpath" d="M284.3 129.3A110 110 0 1 0 284.3 270.7" fill="none" stroke="url(#gC)" stroke-width="40"/>
+        <g transform="rotate(-14 200 212)"><g id="oFront" class="orb"><path d="M378 212A178 44 0 0 1 22 212" fill="none" stroke="url(#gG)" stroke-width="3.5" stroke-linecap="round"/><circle id="sph" cx="300" cy="250" r="16" fill="url(#gS)"/></g></g>
+      </svg>
+      <div class="lockup"><span class="the">THE</span><span class="cv">Concept <b>V</b>erse</span><span class="tri">Ideas · Conversations · Experiences</span></div>
+    </div>
+  </div>
+  <div class="wrap hero-foot">
+    <span class="cue"><span></span>Scroll to begin the evening</span>
+    <span>Indore · For clubs, corporates, communities &amp; institutions</span>
+  </div>
+</section>
+
+<div class="marq" aria-label="Our formats">
+  <div class="marq-track" id="marq">
+    <span>Storytelling with Music</span><i></i><span>Quizotainment</span><i></i><span>Movie &amp; Book Reviews</span><i></i><span>Elevated Conversations</span><i></i><span>Premier Leagues</span><i></i><span>Auctions</span><i></i><span>Impactful Talks</span><i></i><span>Baithaks</span><i></i>
+  </div>
+</div>
+
+<!-- ENGAGE -->
+<section class="engage">
+  <div class="wrap engage-grid">
+    <div class="rv">
+      <span class="kicker">What we do</span>
+      <h2 class="h2">We turn sessions into <em>engagement</em></h2>
+      <p class="lead">The Concept Verse creates and facilitates engaging sessions for organisations, communities and institutions. Gamification, storytelling, collaboration and creative participation give people real reasons to take part, connect, learn and have a good time.</p>
+      <div class="turns" id="turns">
+        <div class="turn" style="--i:0"><span class="from">Spectators</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg><span class="to">Participants</span></div>
+        <div class="turn" style="--i:1"><span class="from">Learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg><span class="to">Experiential learning</span></div>
+        <div class="turn" style="--i:2"><span class="from">Presentations</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg><span class="to">Conversations</span></div>
+        <div class="turn" style="--i:3"><span class="from">Attendance</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg><span class="to">Engagement</span></div>
+      </div>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <div class="phone">
+        <video id="promo" src="assets/promo.mp4" poster="assets/promo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Promo film: Your event is housefull"></video>
+        <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndW" d="M17 9l4 6M21 9l-4 6"/></svg><span>Sound on</span></button>
+      </div>
+      <p class="phone-cap">Your event is housefull. Will they remember it?</p>
+    </div>
+  </div>
+</section>
+
+<!-- REPERTOIRE -->
+<section class="ivory" id="repertoire">
+  <div class="wrap">
+    <div class="rep-head rv">
+      <div><span class="kicker">The repertoire</span><h2 class="h2">Eight ways to <em>hold a room</em></h2></div>
+      <p class="lead">Choose one, or combine a few into a single programme. Each experience is reshaped around your theme, your people and your purpose.</p>
+    </div>
+    <div class="rep-grid">
+      <div class="rep-list" id="repList"></div>
+      <aside class="stage" id="stage"></aside>
+    </div>
+    <p class="also">Also on request: <b>brand quiz experiences</b>, <b>mock simulations</b>, <b>entrepreneurial mindset sessions</b> and <b>festival specials</b>.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc" id="approach">
+  <div class="wrap">
+    <div class="proc-head">
+      <div class="rv">
+        <span class="kicker">Our signature</span>
+        <h2 class="h2">Every word, written <em>for your room</em></h2>
+        <p class="lead">No two Concept Verse experiences are alike, because no two audiences are. Customisation is the craft, and the hard work behind it is what people feel on the night.</p>
+      </div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="fill" aria-hidden="true"></div>
+      <div class="step rv"><span class="n">01</span><h3>We listen</h3><p>Your audience, the occasion, the inside jokes, and what you want people to feel when they leave.</p></div>
+      <div class="step rv" style="--d:.1s"><span class="n">02</span><h3>We write</h3><p>Every question, story and round is written fresh for your group, down to team names, themes and props.</p></div>
+      <div class="step rv" style="--d:.2s"><span class="n">03</span><h3>We rehearse</h3><p>Researched, checked and rehearsed until it feels effortless on the night.</p></div>
+      <div class="step rv" style="--d:.3s"><span class="n">04</span><h3>We host</h3><p>Our team takes the stage, in Hindi, English or both, reading the room as the experience unfolds.</p></div>
+    </div>
+    <p class="promise rv">People keep talking about it long after the lights go down. That is the brief, every single time.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="ivory" id="team">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-photo rv">
+        <img src="assets/story-band-2.jpg" alt="The team performing storytelling with live music" loading="lazy">
+        <span class="sig">The Concept Verse team</span>
+      </div>
+      <div class="f-txt rv" style="--d:.1s">
+        <span class="kicker">The team behind the mic</span>
+        <h2 class="h2">A small team with a <em>big stage presence</em></h2>
+        <p class="roles">Storytellers · Quizmasters · Musicians · Hosts</p>
+        <p><strong>We are not an event management company.</strong> We don't do décor, catering or logistics. We are a small creative team that does a handful of experiences, and does them exceptionally well.</p>
+        <p><strong>Our craft is content and performance.</strong> We research every audience, write every line ourselves and rehearse until it flows. That effort is the difference people notice.</p>
+        <div class="stats" id="stats">
+          <div class="stat"><b data-to="8">8</b><span>signature experiences</span></div>
+          <div class="stat"><b data-to="100" data-suf="%">100%</b><span>written for your audience</span></div>
+          <div class="stat"><b data-to="2">2</b><span>stage languages, Hindi &amp; English</span></div>
+          <div class="stat"><b data-to="0">0</b><span>off-the-shelf scripts</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="worlds-wrap rv">
+      <span class="kicker">Two halves of every experience</span>
+      <div class="worlds" id="worlds">
+        <div class="world w-ca"><div><small>Behind the scenes</small><h3>The Preparation</h3><p>Researched, written and rehearsed. Every question checked, every cue planned, nothing left to chance.</p></div></div>
+        <div class="world w-show"><div><small>On the night</small><h3>The Performance</h3><p>Live, warm and quick on its feet. In Hindi, English or both, and impossible to ignore.</p></div></div>
+        <div class="handle"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+        <input type="range" id="worldsRange" min="4" max="96" value="50" aria-label="Slide between preparation and performance">
+      </div>
+      <div class="worlds-cap"><p>Planned like an audit. <em class="g">Delivered like a show.</em></p><span>Drag the handle</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding-bottom:clamp(70px,9vw,120px)">
+  <div class="wrap gal-head rv">
+    <div><span class="kicker">From our stages</span><h2 class="h2">Real rooms. <em>Real reactions.</em></h2></div>
+    <div class="gal-ctrl"><button id="gPrev" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="gNext" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="film" id="film"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap c-grid">
+    <div class="rv">
+      <span class="kicker">Get in touch</span>
+      <p class="big">Let's create something <em class="g">memorable.</em></p>
+      <p class="lead">Tell us about your audience and occasion. We'll come back with an idea built only for you.</p>
+    </div>
+    <div class="c-list rv" style="--d:.1s">
+      <div class="c-row"><div><small>WhatsApp</small><span class="v">Chat with us</span></div><a class="act" href="https://wa.me/918982301588" target="_blank" rel="noopener">Open chat</a></div>
+      <div class="c-row"><div><small>Call</small><span class="v" id="cPhone">+91 89823 01588</span></div><button class="act" data-copy="+91 89823 01588">Copy number</button></div>
+      <div class="c-row"><div><small>Email</small><span class="v" id="cMail">theconceptverse@gmail.com</span></div><button class="act" data-copy="theconceptverse@gmail.com">Copy email</button></div>
+      <div class="c-row"><div><small>Based in</small><span class="v">Indore, Madhya Pradesh</span></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-row">
+      <a href="#top" aria-label="The Concept Verse, back to top"><img class="f-logo" src="assets/logo-light.png" alt="The Concept Verse" loading="lazy"></a>
+      <span class="f-tag">Ideas · Conversations · Experiences</span>
+    </div>
+    <p class="copy">© <span id="yr">2026</span> The Concept Verse · Indore</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/918982301588?text=Hello%21%20I%27d%20love%20to%20know%20more%20about%20The%20Concept%20Verse." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.3c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lbImg" alt="">
+  <button class="lx" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lp" id="lbP" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="ln2" id="lbN" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <p id="lbCap"></p>
+</div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA=t=>'https://wa.me/918982301588?text='+encodeURIComponent(t);
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+$('#yr').textContent=new Date().getFullYear();
+
+/* header, progress, menu, anchors */
+const hdr=$('#hdr'),prog=$('#prog');
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hdr.classList.toggle('solid',y>30);prog.style.setProperty('--p',h>0?y/h:0);stepFill()};
+addEventListener('scroll',onScroll,{passive:true});
+const menu=$('#menu'),burger=$('#burger');
+const setMenu=o=>{menu.hidden=!o;burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+burger.onclick=()=>setMenu(true);$('#menuX').onclick=()=>setMenu(false);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id==='top'?document.body:document.getElementById(id);if(!el)return;e.preventDefault();setMenu(false);el.scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+/* reveal: elements rest visible; animation plays as they enter */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');io.unobserve(e.target)}}),{threshold:0});
+if(!RM)$$('.rv,#turns').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight)io.observe(el)});
+
+/* hero constellation */
+const hero=$('.hero'),cv=$('#stars'),cx=cv.getContext('2d');let W,H,P=[],M={x:-999,y:-999},heroOn=true;
+const dpr=Math.min(devicePixelRatio||1,2);
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(95,W*H/12000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.4,g:Math.random()<.78}))}
+function frame(){cx.clearRect(0,0,W,H);
+  for(const p of P){if(!RM){p.x+=p.vx;p.y+=p.vy;const dx=M.x-p.x,dy=M.y-p.y,d=Math.hypot(dx,dy);if(d<200){p.x+=dx*.004;p.y+=dy*.004}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}}
+  for(let i=0;i<P.length;i++){const a=P[i];
+    for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=`rgba(201,163,94,${(1-d/120)*.3})`;cx.lineWidth=.6;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    const dm=Math.hypot(a.x-M.x,a.y-M.y);if(dm<180){cx.strokeStyle=`rgba(243,226,179,${(1-dm/180)*.55})`;cx.lineWidth=.7;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(M.x,M.y);cx.stroke()}
+    cx.fillStyle=a.g?'rgba(230,203,140,.9)':'rgba(166,175,205,.6)';cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fill()}
+  if(heroOn&&!RM)requestAnimationFrame(frame)}
+size();frame();
+addEventListener('resize',()=>{size();if(RM)frame()});
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top});
+hero.addEventListener('pointerleave',()=>{M.x=M.y=-999});
+
+/* emblem orbit: sphere passes behind and in front of the C */
+const sph=$('#sph'),oB=$('#oBack'),oF=$('#oFront');let th=.9;
+function orbit(){th+=.011;const s=Math.sin(th);sph.setAttribute('cx',200+178*Math.cos(th));sph.setAttribute('cy',212+44*s);sph.setAttribute('r',(13+5*s).toFixed(2));const t=s<0?oB:oF;if(sph.parentNode!==t)t.appendChild(sph);if(heroOn&&!RM)requestAnimationFrame(orbit)}
+orbit();
+new IntersectionObserver(([e])=>{const was=heroOn;heroOn=e.isIntersecting;if(heroOn&&!was&&!RM){requestAnimationFrame(frame);requestAnimationFrame(orbit)}}).observe(hero);
+
+/* marquee: duplicate for a seamless loop */
+const mq=$('#marq');mq.innerHTML+=mq.innerHTML;mq.lastElementChild&&[...mq.children].slice(mq.children.length/2).forEach(n=>n.setAttribute('aria-hidden','true'));
+
+/* promo sound */
+const vid=$('#promo'),snd=$('#snd');
+snd.onclick=()=>{vid.muted=!vid.muted;if(!vid.muted)vid.play().catch(()=>{});snd.setAttribute('aria-pressed',!vid.muted);snd.querySelector('span').textContent=vid.muted?'Sound on':'Sound off';$('#sndW').setAttribute('d',vid.muted?'M17 9l4 6M21 9l-4 6':'M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12')};
+
+/* repertoire */
+const IC={film:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M7 7l2.5 4M12 7l2.5 4M17 7l2.5 4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',gavel:'<path d="M13.5 4.5l6 6M10.5 7.5l6 6M12 6l-4.5 4.5 6 6L18 12"/><path d="M9.5 14.5L3 21M14 21h7"/>',diya:'<path d="M3.5 14h17c0 3-3.8 5.5-8.5 5.5S3.5 17 3.5 14z"/><path d="M12 11c-1.6-1.6-1.6-3.8 0-6.5 1.6 2.7 1.6 4.9 0 6.5z"/>'};
+const X=[
+ {n:'Storytelling with Music',h:'Stories told live, carried by the songs that belong to them.',d:'Our storytellers narrate while live singers and musicians bring each chapter to life. Every song is chosen for its story, and every story for its audience.',f:['Clubs','Anniversaries','Cultural evenings'],img:'assets/story-band-1.jpg',tag:'Live on stage'},
+ {n:'Quizotainment',h:'A quiz that plays like a show.',d:'Team quizzes built around your brand, your club or your crowd. Themed rounds, props, audio-visual questions, prizes, and a host who keeps every table in the game.',f:['Corporates','Clubs','Brand events'],img:'assets/quiz-5.jpg',tag:'From a recent quiz'},
+ {n:'Movie & Book Reviews',h:'Watch it. Read it. Keep the lesson.',d:'Much-loved films and books unpacked for what they teach about leadership, money, relationships and life, through clips, readings, discussion and takeaways people carry home.',f:['Teams','Campuses','Book & film clubs'],art:'film'},
+ {n:'Elevated Conversations',h:'Talk worth putting the phone down for.',d:'Curated, guided dialogue for leaders, members and teams. Thoughtful prompts and a skilled moderator take the room well past small talk.',f:['Leadership groups',"Women's forums",'Associations'],img:'assets/forum.jpg',tag:'A recent gathering'},
+ {n:'Premier Leagues',h:'Turn your event into a championship.',d:'Teams, owners, a points table and a trophy. A league format that can fill a single day or run across a whole season.',f:['Large clubs','Offsites','Societies'],img:'assets/team-1.jpg',tag:'Team spirit'},
+ {n:'Auctions',h:'The thrill of the bid.',d:'Player-style or themed auctions with budgets, strategy and live bidding drama. Often the curtain-raiser for a Premier League.',f:['Leagues','Club nights','Fundraisers'],vid:'assets/auction.mp4',poster:'assets/auction-poster.jpg',tag:'A live auction night'},
+ {n:'Impactful Talks',h:'Talks that move people to act.',d:'Keynotes and sessions on finance, entrepreneurship, leadership and growth that leave people ready to act. In Hindi, English or both.',f:['Conferences','Campuses','Professional bodies'],img:'assets/talk-2.jpg',tag:'On stage'},
+ {n:'Baithaks',h:'The old art of sitting together.',d:'Intimate, informal gatherings of stories, music, poetry and ideas, where the audience becomes part of the evening.',f:['Homes','Small circles','Festive evenings'],art:'diya'}
+];
+const visHTML=x=>`<div class="vis">${x.vid?`<video src="${x.vid}" poster="${x.poster}" autoplay muted loop playsinline preload="metadata" aria-label="${x.n} video"></video>`:x.img?`<img src="${x.img}" alt="${x.n}">`:`<div class="art"><svg viewBox="0 0 24 24">${IC[x.art]}</svg></div>`}${x.tag?`<span class="vis-tag">${x.tag}</span>`:''}</div>`;
+const askHTML=x=>`<a class="ask" href="${WA(`Hello! I'd like to know more about ${x.n} for an event.`)}" target="_blank" rel="noopener">Ask about ${x.n} ${ARROW}</a>`;
+const chips=f=>`<div class="chips">${f.map(c=>`<span>${c}</span>`).join('')}</div>`;
+const list=$('#repList'),stage=$('#stage');
+list.innerHTML=X.map((x,i)=>`<div class="rep-item${i?'':' on'}"><button class="rep-btn" data-i="${i}" aria-expanded="${!i}"><span class="nm">${x.n}</span><span class="hk">${x.h}</span><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="detail"><div><div class="inner">${visHTML(x)}<p>${x.d}</p>${chips(x.f)}${askHTML(x)}</div></div></div></div>`).join('');
+let cur=-1;
+function show(i){if(i===cur)return;cur=i;const x=X[i];$$('.rep-item',list).forEach((el,k)=>{el.classList.toggle('on',k===i);el.firstElementChild.setAttribute('aria-expanded',k===i)});
+  stage.innerHTML=`${visHTML(x)}<div class="sbody"><h3>${x.n}</h3><p class="hk">${x.h}</p><p>${x.d}</p>${chips(x.f)}${askHTML(x)}</div>`;
+  stage.classList.remove('swap');void stage.offsetWidth;stage.classList.add('swap')}
+show(0);
+const fine=matchMedia('(hover:hover) and (min-width:861px)');
+list.addEventListener('click',e=>{const b=e.target.closest('.rep-btn');if(b)show(+b.dataset.i)});
+list.addEventListener('mouseover',e=>{const b=e.target.closest('.rep-btn');if(b&&fine.matches)show(+b.dataset.i)});
+list.addEventListener('focusin',e=>{const b=e.target.closest('.rep-btn');if(b&&fine.matches)show(+b.dataset.i)});
+
+/* process line fill */
+const steps=$('#steps');
+function stepFill(){const r=steps.getBoundingClientRect(),v=innerHeight;const p=Math.min(1,Math.max(0,(v*.85-r.top)/(r.height+v*.25)));steps.style.setProperty('--p',RM?1:p.toFixed(3))}
+stepFill();
+
+/* counters */
+const nf=new Intl.NumberFormat('en-IN');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);$$('b[data-to]',e.target).forEach(b=>{const to=+b.dataset.to,suf=b.dataset.suf||'',t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1600),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=nf.format(v)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}),{threshold:0});
+if(!RM){const st=$('#stats');if(st.getBoundingClientRect().top>innerHeight)so.observe(st)}
+
+/* two worlds slider */
+const wl=$('#worlds'),wr=$('#worldsRange');
+wr.addEventListener('input',()=>wl.style.setProperty('--x',wr.value+'%'));
+let hinted=false;
+new IntersectionObserver(([e])=>{if(!e.isIntersecting||hinted||RM)return;hinted=true;const seq=[50,72,30,50];let i=0;const go=()=>{if(i>=seq.length-1)return;const a=seq[i],b=seq[i+1],t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/700),e2=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,v=a+(b-a)*e2;wl.style.setProperty('--x',v+'%');wr.value=v;if(k<1)requestAnimationFrame(st);else{i++;setTimeout(go,120)}};requestAnimationFrame(st)};setTimeout(go,400)},{threshold:.6}).observe(wl);
+
+/* gallery film strip */
+const G=[
+ ['assets/team-1.jpg','Team spirit, in full costume'],['assets/auction.jpg','A live auction night'],['assets/story-band-2.jpg','Storytelling with Music'],['assets/quiz-5.jpg','Working the room'],['assets/story-studio.jpg','Stories and songs'],['assets/prize.jpg','Prize moment at a club evening'],['assets/talk-2.jpg','Talks that move people'],['assets/story-solo-1.jpg','Storytelling, under open skies'],['assets/forum.jpg','A gathering to remember'],['assets/campus.jpg','Sessions for institutions'],['assets/quiz-3.jpg','Every table in the game'],['assets/talk-3.jpg','A room full of professionals'],['assets/story-band-1.jpg','Live music and narration'],['assets/story-solo-3.jpg','Words and music, outdoors'],['assets/talk.jpg','Impactful Talks'],['assets/story-solo-2.jpg','One voice, one story'],['assets/quiz-1.jpg','Custom quiz booklets']
+];
+const film=$('#film');
+film.innerHTML=G.map((g,i)=>`<figure data-i="${i}" tabindex="0" role="button" aria-label="Open photo: ${g[1]}"><div class="ph"><img src="${g[0]}" alt="${g[1]}" loading="lazy" draggable="false"></div><figcaption><b>${String(i+1).padStart(2,'0')}</b> · ${g[1]}</figcaption></figure>`).join('');
+let dn=false,sx=0,sl=0,moved=false;
+film.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;moved=false;sx=e.clientX;sl=film.scrollLeft;film.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-sx;if(Math.abs(d)>6)moved=true;film.scrollLeft=sl-d});
+addEventListener('pointerup',()=>{if(!dn)return;dn=false;film.classList.remove('drag')});
+const gStep=()=>Math.max(260,film.clientWidth*.6);
+$('#gPrev').onclick=()=>film.scrollBy({left:-gStep(),behavior:RM?'auto':'smooth'});
+$('#gNext').onclick=()=>film.scrollBy({left:gStep(),behavior:RM?'auto':'smooth'});
+const lb=$('#lb'),lbImg=$('#lbImg');let li=0;
+const openLb=i=>{li=(i+G.length)%G.length;lbImg.src=G[li][0];lbImg.alt=G[li][1];$('#lbCap').textContent=G[li][1];lb.hidden=false;document.body.style.overflow='hidden'};
+const closeLb=()=>{lb.hidden=true;document.body.style.overflow=''};
+film.addEventListener('click',e=>{const f=e.target.closest('figure');if(f&&!moved)openLb(+f.dataset.i)});
+film.addEventListener('keydown',e=>{const f=e.target.closest('figure');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(+f.dataset.i)}});
+$('#lbX').onclick=closeLb;$('#lbP').onclick=e=>{e.stopPropagation();openLb(li-1)};$('#lbN').onclick=e=>{e.stopPropagation();openLb(li+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(li-1);if(e.key==='ArrowRight')openLb(li+1)});
+
+/* copy buttons */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.copy,lab=b.textContent;const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=lab,1600)};
+  const sel=()=>{const el=b.previousElementSibling.querySelector('.v');const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'};
+  try{navigator.clipboard.writeText(v).then(done,sel)}catch(e){sel()}}));
+
+onScroll();
+})();
+</script>
+
+<a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Archit's portfolio</a></body></html>
