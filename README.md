@@ -1,4 +1,4 @@
-# Portfolio site update, 1 January 2027
+# Portfolio site update, 2 January 2027
 
 This branch is not the full website. Do not deploy it by itself.
 

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Water tank cleaning sample · Archit Khandelwal</title>
+<meta name="description" content="A sample homepage for a made-up water tank cleaning company. Pull off the lid, scrub the floor and get a price.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Hind:wght@500;600;700&family=Modak&family=Rammetto+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#roof-price">Skip to prices</a>
+<div id="sea" aria-hidden="true"></div>
+<canvas id="motes" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="logo" href="#top">Dhakkan</a>
+  <p class="sample">Sample website. Dhakkan is a made-up company.</p>
+  <button class="book" type="button" data-book>Book a clean</button>
+</header>
+<p class="tag">Sample website</p>
+<main>
+
+<section id="top">
+  <div class="stage">
+    <div class="world">
+      <picture><source media="(max-aspect-ratio: 85/100)" srcset="img/bg-phone.jpg"><img class="roof" src="img/bg-wide.jpg" alt=""></picture>
+      <div class="hole"><canvas id="water" width="420" height="420"></canvas></div>
+      <img class="ring" src="img/ring.webp" alt="">
+      <button class="lid" type="button" aria-label="Open the lid"><img src="img/lid.webp" alt="" draggable="false"></button>
+    </div>
+    <h1 class="sr">Open the lid</h1>
+    <p class="hint" aria-hidden="true">pull it off</p>
+    <div class="intro"><p>We clean water tanks in Nagpur, for homes, shops and housing societies.</p><p class="go">Now go in. Scroll.</p></div>
+  </div>
+</section>
+
+<section id="in">
+  <p class="fine"><span>Looks</span> <span>fine</span><br><span>from</span> <span>up</span> <span>here.</span></p>
+  <p class="deep a">It came in with the water, or through a gap in the lid.</p>
+  <p class="deep b">Then it sank.</p>
+  <p class="deep c">And your tap never mentioned it.</p>
+</section>
+
+<section id="floor">
+  <h2 class="sr">What is at the bottom</h2>
+  <div id="pile"><b class="w1">Silt</b><b class="w2">Slime</b><b class="w3">Rust</b><b class="w4">Leaves</b><b class="w5">An insect or two</b><b class="w7">A lizard who made<br>a poor decision</b></div>
+  <p class="hand pick">pick them up, go on</p>
+</section>
+
+<section id="scrub">
+  <div class="clean">
+    <p class="big">There is a floor.</p>
+    <div class="res">
+      <p id="took">That was one floor. We also do the walls, the corners and the underside of the lid, and it takes us about an hour and a half for 1,000 litres.</p>
+      <p><strong>If it is already clean, we leave.</strong> We show you the photo, close it and charge Rs 150 for the visit.</p>
+      <button type="button" id="again" class="line" disabled>Make it dirty again</button>
+    </div>
+  </div>
+  <canvas id="mud" aria-label="Sludge on the floor of a tank. Rub to clean it."></canvas>
+  <img id="brush" src="img/brush.webp" alt="">
+  <div class="ask"><h2>You do it.</h2><p>Rub the floor.</p></div>
+  <button type="button" id="skip" class="line">Clean it for me</button>
+</section>
+
+<section id="roof-price">
+  <div class="sky">
+    <h2>What is on<br>your roof?</h2>
+    <p class="say">Press a tank and it lands. Press one on the roof to take it away. The litres are usually printed on the side.</p>
+    <output id="total" aria-live="polite">Rs 0</output>
+    <div id="land"></div>
+  </div>
+  <div class="ground"><div id="under"></div></div>
+  <div class="picks" id="picks"></div>
+  <div class="bill"><p id="note">No tanks yet.</p><button class="book2" type="button" data-book>Book this clean</button></div>
+</section>
+
+<section id="day">
+  <div class="stage">
+    <h2 class="sr">One morning, on the roof and in your kitchen</h2>
+    <p id="clock" aria-hidden="true">8:00</p>
+    <canvas id="cut" width="560" height="528" role="img" aria-label="A tank cut in half, draining, being scrubbed and filling again"></canvas>
+    <div class="tap"><i id="stream"></i><img src="img/tap.webp" alt=""><p id="tapsays">Taps on</p></div>
+    <ol id="steps">
+      <li><b>The night before</b>Switch off the motor. Use water as you normally do and keep one full bucket.</li>
+      <li><b>8:00</b>Water off. Photo one, straight down. We drain what is left.</li>
+      <li><b>8:15</b>We lift out the sludge. You have tea.</li>
+      <li><b>8:35</b>We scrub the floor, the walls and the underside of the lid. You may hear us.</li>
+      <li><b>9:00</b>We rinse, disinfect, wait, and rinse again. More tea.</li>
+      <li><b>9:30</b>Photo two, same spot. Lid on, motor on.</li>
+      <li><b>When it is full</b>Run the taps until any smell of chlorine is gone. Done.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="photos">
+  <h2>You get<br>two photos</h2>
+  <div class="prints">
+    <button type="button" class="print p1" aria-label="Bring the before photo to the front"><img src="img/dirty.jpg" alt="Looking down into a tank with silt and leaves on the floor"><span>before</span></button>
+    <button type="button" class="print p2" aria-label="Bring the after photo to the front"><img src="img/clean.jpg" alt="The same tank, clean and full of clear water"><span>after</span></button>
+  </div>
+  <p>Same spot, straight down. You cannot see into your own tank from the sofa, so we send you both. <small>These two are drawings for this sample site. A real job would show your tank.</small></p>
+</section>
+
+<section id="society">
+  <h2>One wing<br>at a time</h2>
+  <p class="say">Housing society? We count every tank with your manager and give one written price. Then only one wing goes dry each morning. Press a wing.</p>
+  <div class="town" id="town"></div>
+  <div class="note">
+    <i></i><h3>Water off, Wing <span id="wing">A</span></h3>
+    <p>The tank above you is being cleaned. Please fill one bucket tonight. One. If everyone fills six, the tank will be empty by dinner and the sixth floor will come looking for you.</p>
+    <p>When the water is back, run your taps until any smell of chlorine is gone.</p>
+    <p><strong>Your managing committee</strong></p>
+    <button type="button" id="copy" class="line">Copy the notice</button>
+  </div>
+</section>
+
+<section id="name">
+  <button type="button" class="dh" aria-label="Dhakkan, written in Hindi. Press to lift its lid."><span class="pot" lang="hi">ढक्कन</span><span class="cap" lang="hi" aria-hidden="true">ढक्कन</span></button>
+  <p><strong>Dhakkan is Hindi for lid.</strong> It is also what your friends call you when you do something silly. Both are fair. A lot of tank trouble starts with a lid that is cracked, missing or held down with a brick, so every clean ends with a lid that fits.</p>
+</section>
+
+<section id="end">
+  <div class="stage2">
+    <img class="roof2" src="img/end.jpg" alt="">
+    <div class="tank2"><div class="hole2"><canvas id="water2" width="420" height="420"></canvas></div><img src="img/ring.webp" alt=""></div>
+    <button class="lid2" type="button" aria-label="Put the lid back"><img src="img/lid.webp" alt="" draggable="false"></button>
+    <h2 id="endh">Now put<br>it back.</h2>
+    <div class="after"><p>That is the whole job, minus the brush.</p><button class="book3" type="button" data-book>Book a clean</button></div>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="bot">You have reached the bottom. In a tank, this is where the sludge is.</p>
+  <p>This is a sample website. Dhakkan is not a real company and nothing here can be booked. Designed and built by Archit Khandelwal.</p>
+</footer>
+
+<dialog id="form" aria-labelledby="fh">
+  <form novalidate>
+    <button type="button" class="x" aria-label="Close">&times;</button>
+    <h2 id="fh">Pick a morning</h2>
+    <p id="fsum">Tell us what you know. "I have no idea" is a fine answer.</p>
+    <label for="f-name">Your name</label><input id="f-name" autocomplete="name">
+    <label for="f-phone">Phone number</label><input id="f-phone" type="tel" autocomplete="tel">
+    <p id="ferr" role="alert"></p>
+    <label for="f-area">Area in Nagpur</label><input id="f-area">
+    <label for="f-day">Which morning suits you?</label><input id="f-day" type="date">
+    <button class="send">Send request</button>
+    <p class="sm">This is a sample form. Your number is not saved or sent.</p>
+  </form>
+  <div class="done" hidden><h2>Lid noted.</h2><p>On a real site, we would now call you to fix the morning. This is a sample, so your tank is still your problem.</p><button type="button" class="send" id="fclose">Back to the page</button></div>
+</dialog>
+<script src="matter.min.js"></script>
+<script src="app.js"></script>
+<a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Sample · Archit's portfolio</a><style>.intro{bottom:clamp(66px,8vh,92px)}footer{padding-bottom:84px}</style></body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chappal shop sample · Archit Khandelwal</title>
+<meta name="description" content="A sample shop for a made-up brand that sells chappals one at a time, left or right.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="view"><canvas class="floor" aria-hidden="true"></canvas>
+<div class="scroll" tabindex="-1">
+<div class="world">
+
+<section class="hero" style="--r:8;--R:7">
+  <div class="top g" data-plain="L" style="--p:1/1/2/3;--d:1/1/2/3"><a class="logo" href="#top">Doosri</a></div>
+  <h1 class="g hl l" data-plain="L" style="--p:1/1/4/3;--d:2/1/5/4"><span>Lost<br>the<br>left?</span></h1>
+  <h2 class="g hl r" data-plain="R" style="--p:1/3/4/5;--d:2/10/5/13"><span>Or<br>the<br>right?</span></h2>
+  <div class="g slot" style="--p:4/1/8/3;--d:1/4/8/7"><div class="hole"></div><div class="ch" data-hero="L" data-s="baraat" data-t="pink" data-d="L"></div></div>
+  <div class="g slot" style="--p:4/3/8/5;--d:1/7/8/10"><div class="hole"></div><div class="ch" data-hero="R" data-s="pudina" data-t="yellow" data-d="R"></div></div>
+  <div class="g act" data-plain="L" style="--p:8/1/9/3;--d:5/1/7/4"><button class="b ink" data-lose="L">Kick the left</button></div>
+  <div class="g act r" data-plain="R" style="--p:8/3/9/5;--d:5/10/7/13"><button class="b mint" data-lose="R">Kick the right</button></div>
+</section>
+
+<section class="shop" style="--r:11;--R:7" id="shop">
+  <div class="g needs" data-plain style="--p:1/1/2/5;--d:2/1/4/4"><h2>You need a <b data-need>right</b>.</h2></div>
+  <div class="g slot" data-slot="L" style="--p:3/1/7/3;--d:1/3/8/7"></div>
+  <div class="g slot" data-slot="R" style="--p:3/3/7/5;--d:1/5/8/9"></div>
+  <div class="g hint" data-plain style="--p:7/1/8/5;--d:4/1/7/4"><p>Flick ours away to see the next one. Tap yours to make it look like the one you have.</p><button class="b line" data-kick>Kick it away</button></div>
+  <div class="g panel" data-plain style="--p:8/1/12/5;--d:4/9/8/13">
+    <div class="nm"><strong data-name>Haldi</strong><span>Rs&nbsp;120</span></div>
+    <p data-line>Nobody walks off in it by accident.</p>
+    <div class="dots" role="group" aria-label="Strap colour" data-straps></div>
+    <div class="size"><button class="sq" data-size="-1" aria-label="Smaller">−</button><p aria-live="polite"><b data-uk>UK 8</b><span data-cm>27.9 cm, heel to toe</span></p><button class="sq" data-size="1" aria-label="Bigger">+</button></div>
+  </div>
+  <div class="g buy" style="--p:1/1/12/5;--d:7/9/8/13"><button class="b wide" data-add>Add one right</button></div>
+</section>
+
+<section class="ask" style="--r:2;--R:2"><div class="g" data-plain style="--p:1/1/3/5;--d:1/1/3/13"><h2>How did you lose it?</h2></div></section>
+
+<section class="sc" data-scene="gate" style="--r:8;--R:7">
+  <div class="g crowd" style="--p:1/1/6/5;--d:1/1/8/9"></div>
+  <div class="g say" data-plain style="--p:6/1/9/5;--d:2/9/6/13"><h3>Someone took it by mistake.</h3><p>They have a chappal that is not theirs. You have a gap. We can only help with the gap.</p><button class="b" data-to="shop">Fill the gap</button></div>
+</section>
+
+<section class="sc" data-scene="dog" style="--r:8;--R:6">
+  <div class="g play" style="--p:1/1/6/5;--d:1/5/7/13"></div>
+  <div class="g say" data-plain style="--p:6/1/9/5;--d:2/1/5/5"><h3>The dog.</h3><p>Buy two of the side it likes.</p><button class="b" data-two>Add two, Rs&nbsp;240</button></div>
+</section>
+
+<section class="sc" data-scene="sea" style="--r:8;--R:7">
+  <div class="g play" style="--p:3/1/9/5;--d:1/1/8/9"></div>
+  <div class="g say" data-plain style="--p:1/1/4/5;--d:1/8/4/13"><h3>The sea.</h3><p>It is not coming back. If it does, you will own three.</p><button class="b" data-to="shop">Get another</button></div>
+</section>
+
+<section class="sc" data-scene="strap" style="--r:9;--R:7">
+  <div class="g play" style="--p:1/1/6/5;--d:1/5/8/10"></div>
+  <div class="g say" data-plain style="--p:6/1/10/5;--d:2/1/7/5"><h3>The strap broke.</h3><p data-strapsay>Go on, pull it.</p><div class="dots" role="group" aria-label="New strap" data-newstraps></div><button class="b" data-addstrap hidden>Add this strap, Rs&nbsp;30</button></div>
+</section>
+
+<section class="all" style="--r:14;--R:7">
+  <div class="g" data-plain style="--p:1/1/3/5;--d:1/1/3/13"><h2>Or just grab one.</h2></div>
+</section>
+
+<section class="price" style="--r:7;--R:5">
+  <div class="g one" data-plain="L" style="--p:1/1/3/5;--d:1/1/6/7"><p>One is</p><strong>Rs<i></i>120</strong></div>
+  <div class="g two" data-plain="R" style="--p:3/1/6/5;--d:1/7/5/13"><p>Two are</p><strong>Rs<i></i>240</strong></div>
+  <div class="g why" data-plain="R" style="--p:6/1/8/5;--d:5/7/6/13"><p>There is no discount for a pair, because then we would be a shoe shop.</p></div>
+</section>
+
+<section class="end" style="--r:9;--R:7">
+  <div class="g mat" style="--p:1/1/6/5;--d:1/5/8/9"></div>
+  <div class="g" data-plain style="--p:6/1/8/5;--d:2/1/5/5"><h2>Please leave your chappals outside.</h2></div>
+  <div class="g small" data-plain style="--p:8/1/10/5;--d:2/9/6/13"><p>You know how that goes.</p><p>This is a sample store. Doosri is a made-up brand and nothing here can be bought. Designed and built by Archit Khandelwal.</p></div>
+</section>
+</div></div>
+<button class="basket" aria-expanded="false">Basket <b data-n>0</b></button><div class="note" role="status" hidden></div>
+<div class="air" aria-hidden="true"></div>
+</div>
+
+<script src="engine.js"></script><a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Sample · Archit's portfolio</a><style>.end{padding-bottom:64px}</style></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo studio sample · Archit Khandelwal</title>
+<meta name="description" content="A sample website for a made-up baby and family photo studio. Every photo turns over to a handwritten story.">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="paper" aria-hidden="true"></canvas>
+<header class="bar"><a class="name" href="#top"><span lang="te">వెనుక</span> Venuka</a><nav aria-label="Main"><a href="#photos">Photos</a><a href="#prices">Prices</a><a href="#book">Book</a></nav></header>
+<main id="top">
+<section class="front"><div class="stick"><button class="print hero-btn" type="button" aria-label="Turn the photo over"></button>
+<div class="say"><h1>This is the front.</h1><p>Baby and family photos in Hyderabad.</p><p class="sample">Sample page. The studio, stories and prices are made up.</p></div>
+<button class="corner" type="button">Turn me over</button></div></section>
+<section class="bed" id="photos"><div class="head"><h2>Go on, turn one over</h2>
+<p>Drag a photo sideways to turn it. Tap to pick it up.</p><div class="kinds" role="group" aria-label="Choose photos"></div></div>
+<div id="bed"></div><div class="all"><button class="btn" id="wave" type="button">Turn them all over</button></div></section>
+<section class="shoot"><div class="stick"><h2>One shoot, start to finish</h2><div class="steps"></div><div class="after"><p>One family a morning.</p><p>Babies eat, cry and fall asleep when they like, so we book nobody else. While you feed and rock and wait, we write.</p></div></div></section>
+<section class="cost" id="prices"><h2>Prices</h2><div id="shown"></div><div><ul></ul><p>Every photo comes printed, with its story on the back. These are sample prices.</p></div></section>
+<section class="ask"><h2>Before you come</h2>
+<details open><summary>What if the baby cries all morning?</summary><p>Then we wait. If it is still not the day, come back another morning and pay nothing more.</p></details>
+<details><summary>Who writes the story?</summary><p>Whoever tells it best. Often a grandmother. If nobody wants the pen, we write it and you read it before we print.</p></details>
+<details><summary>What should we bring?</summary><p>Two outfits, milk and the favourite blanket. We have towels, as you can see.</p></details>
+<details><summary>Will you put our photos online?</summary><p>Only if you say yes in writing. You can change your mind later.</p></details></section>
+<section class="book" id="book"><h2>Yours is still blank</h2><p>Tell us who is coming and which days suit you. We call back with a date.</p>
+<div class="sheet"><form novalidate><label>Your name<input id="who" autocomplete="name"></label><label>Phone number<input id="phone" type="tel" autocomplete="tel"></label><label>Kind of photos<select id="kind"></select></label><label>Days that suit you<input id="days"></label><label class="wide">Anything we should know?<textarea id="note" rows="2"></textarea></label><button class="btn">Ask for a date</button><small>Sample form. Nothing you type is sent or kept.</small><div class="err" role="alert"></div></form>
+<div class="blank" tabindex="-1"><p>And this is the front.</p><p>We would take the photo that goes here. This is a sample, so nothing was sent.</p><p><button class="btn" type="button" id="again">Turn it back</button></p></div></div>
+<footer><div><p class="te" lang="te">వెనుక</p><p>Venuka is Telugu for “behind”.</p></div><p>Venuka is made up, so there is no door to knock on. A real studio’s address, hours and map go here.</p><p>Photos from Unsplash, by <span id="credits"></span>. Sample page made by Archit Khandelwal.</p></footer></section>
+</main>
+<div class="catch"></div>
+<div class="hand" role="group" aria-label="Photo in your hand"><button type="button" id="prev">Previous</button><button type="button" class="turn" id="turn">Turn it over</button><button type="button" id="next">Next</button><button type="button" id="down">Put it down</button></div>
+<div class="sr" aria-live="polite" id="live"></div>
+<script type="module" src="page.js"></script><a href="../../index.html#work" id="ak-back" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,11,15,.88);color:#fff;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Sample · Archit's portfolio</a><style>.front .say{bottom:calc(5vh + 48px)}footer{padding-bottom:64px}@media(max-width:760px){.front .say{bottom:66px}}</style></body></html>
